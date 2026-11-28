@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Cẩm nang chẩn đoán và sửa chữa laptop, PC theo hãng và triệu chứng." name="description"/>
+<title>Cẩm Nang Sửa Chữa Laptop &amp; PC</title>
+<link href="styles.css" rel="stylesheet"/>
+<link href="forum.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#posts">Bỏ qua đến nội dung</a>
+<!-- HEADER -->
+<header class="site-header">
+<div class="header-inner">
+<a aria-label="Cẩm Nang Sửa Chữa — trang chủ" class="logo" href="#">
+<svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="14" rx="2" width="20" x="2" y="3"></rect><path d="M8 21h8M12 17v4"></path></svg>
+<span>Cẩm Nang Sửa Chữa</span>
+</a>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<a href="#posts">Bài viết</a>
+<a href="#quy-trinh">Quy trình</a>
+<a href="#cong-cu">Công cụ</a>
+<a href="#dien-dan">Diễn đàn</a>
+</nav>
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Mở menu" class="hamburger" id="hamburger" type="button">
+<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+</button>
+</div>
+</header>
+<!-- MOBILE NAV DRAWER -->
+<div aria-label="Menu điều hướng" aria-modal="true" class="nav-drawer" hidden="" id="navDrawer" role="dialog">
+<button aria-label="Đóng menu" class="drawer-close" id="drawerClose" type="button">✕</button>
+<nav aria-label="Menu mobile">
+<a href="#posts">Bài viết</a>
+<a href="#quy-trinh">Quy trình</a>
+<a href="#cong-cu">Công cụ</a>
+<a href="#dien-dan">Diễn đàn</a>
+</nav>
+</div>
+<div class="drawer-backdrop" hidden="" id="drawerBackdrop"></div>
+<!-- PAGE HERO -->
+<section aria-labelledby="hero-title" class="page-hero">
+<div class="container">
+<h1 id="hero-title">Cẩm Nang Sửa Chữa Laptop &amp; PC</h1>
+<p>Ghi nhận triệu chứng, kiểm tra từ bước cơ bản và biết khi nào cần chuyển kỹ thuật viên kiểm tra sâu hơn.</p>
+<div class="search-wrap">
+<label class="sr-only" for="searchInput">Tìm kiếm bài viết</label>
+<div class="search-bar" role="search">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<input autocomplete="off" enterkeyhint="search" id="searchInput" placeholder="Tìm triệu chứng, mã lỗi, lệnh… (vd: không lên nguồn, BSOD, powercfg)" type="search"/>
+<button aria-label="Xóa từ khóa tìm kiếm" class="search-clear" id="searchClear" title="Xóa" type="button">×</button>
+</div>
+<div aria-label="Gợi ý tìm kiếm từ dữ liệu có sẵn" class="search-hints" id="searchHints">
+<span class="search-hints-label">Gợi ý:</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FILTER SECTION -->
+<section aria-labelledby="filter-heading" class="filter-section" id="posts">
+<div class="container">
+<h2 class="sr-only" id="filter-heading">Bộ lọc bài viết</h2>
+<div aria-label="Lọc theo hãng" class="filter-group" role="group">
+<span class="filter-label" id="label-brand">Hãng</span>
+<div aria-labelledby="label-brand" class="filter-tags" role="toolbar">
+<button aria-pressed="true" class="tag tag-active" data-group="brand" data-value="all" type="button">Tất cả</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="dell" type="button">Dell</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="hp" type="button">HP</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="asus" type="button">ASUS</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="lenovo" type="button">Lenovo</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="acer" type="button">Acer</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="apple" type="button">Apple / MacBook</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="msi" type="button">MSI</button>
+<button aria-pressed="false" class="tag" data-group="brand" data-value="pc" type="button">PC Desktop</button>
+</div>
+</div>
+<div aria-label="Lọc theo vấn đề" class="filter-group" role="group">
+<span class="filter-label" id="label-problem">Vấn đề</span>
+<div aria-labelledby="label-problem" class="filter-tags" role="toolbar">
+<button aria-pressed="true" class="tag tag-active" data-group="problem" data-value="all" type="button">Tất cả</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="nguon" type="button">Nguồn / Không lên máy</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="manhinh" type="button">Màn hình</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="hieunang" type="button">Chậm / Đơ / Lag</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="nhiet" type="button">Quá nhiệt</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="mang" type="button">Mạng / Wi-Fi</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="pin" type="button">Pin / Sạc</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="ocung" type="button">Ổ cứng / SSD</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="banphim" type="button">Bàn phím / Touchpad</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="ram" type="button">RAM</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="phanmem" type="button">Phần mềm / Windows</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="am-thanh" type="button">Âm thanh</button>
+<button aria-pressed="false" class="tag" data-group="problem" data-value="camera" type="button">Camera / USB</button>
+</div>
+</div>
+<div aria-label="Lọc theo mức độ xử lý" class="filter-group" role="group">
+<span class="filter-label" id="label-level">Mức xử lý</span>
+<div aria-labelledby="label-level" class="filter-tags" role="toolbar">
+<button aria-pressed="true" class="tag tag-active" data-group="level" data-value="all" type="button">Tất cả</button>
+<button aria-pressed="false" class="tag" data-group="level" data-value="tu-sua" type="button">Tự sửa được</button>
+<button aria-pressed="false" class="tag" data-group="level" data-value="tho" type="button">Cần thợ</button>
+</div>
+</div>
+<div aria-live="polite" class="active-filters" id="activeFilters"></div>
+<div class="results-bar">
+<span aria-live="polite" id="resultsCount" role="status">Đang hiển thị bài viết</span>
+<button class="clear-filters" disabled="" id="clearFilters" type="button">Xóa bộ lọc</button>
+</div>
+</div>
+</section>
+<!-- POSTS GRID -->
+<section aria-label="Danh sách bài viết" class="posts-section">
+<div class="container">
+<div class="posts-grid" id="postsGrid">
+<article class="post-card" data-brand="all dell hp asus lenovo acer" data-keywords="không lên nguồn bật không lên sập nguồn đèn không sáng" data-level="tho" data-problem="nguon">
+<div class="post-meta">
+<span class="post-category nguon">Nguồn</span>
+<span class="post-level tho">🔧 Cần thợ</span>
+</div>
+<h2 class="post-title">Laptop bấm nút nguồn không lên — nguyên nhân và cách kiểm tra</h2>
+<p class="post-excerpt">Máy bấm nguồn nhưng không có phản hồi gì, hoặc quạt quay 2 giây rồi tắt. Hướng dẫn kiểm tra từng bước từ pin, sạc đến mainboard.</p>
+<div class="post-tags">
+<span class="ptag">Dell</span><span class="ptag">HP</span><span class="ptag">Asus</span><span class="ptag">Lenovo</span><span class="ptag">Acer</span>
+</div>
+<button aria-controls="detail-1" aria-expanded="false" class="post-toggle" data-target="detail-1" type="button">Xem chi tiết ↓</button>
+<div aria-label="Chi tiết: không lên nguồn" class="post-detail" hidden="" id="detail-1" role="region">
+<figure class="detail-figure">
+<img alt="Sơ đồ kiểm tra nhanh: xả tĩnh điện, thử sạc, kiểm tra RAM, dừng khi nghi mainboard" decoding="async" height="200" loading="lazy" src="images/khong-len-nguon-checklist.svg" width="720"/>
+<figcaption>Thứ tự kiểm tra ít rủi ro trước khi mở máy sâu. Thêm ảnh chụp thực tế vào thư mục <code>images/</code> nếu cần.</figcaption>
+</figure>
+<div class="detail-block">
+<h4>Dấu hiệu nhận biết</h4>
+<ul>
+<li>Nhấn nút nguồn không có phản ứng gì</li>
+<li>Đèn nguồn không sáng hoặc chớp vài cái rồi tắt</li>
+<li>Quạt quay 1–2 giây rồi tắt ngúm</li>
+<li>Màn hình đen hoàn toàn dù còn điện</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Kiểm tra từng bước</h4>
+<ol><li><strong>Kiểm tra nguồn ngoài:</strong> thử ổ điện và bộ sạc đúng điện áp, công suất, đầu cắm theo thông số máy; quan sát đèn báo sạc nếu có.</li><li><strong>Ngắt thiết bị ngoại vi:</strong> rút USB, dock và phụ kiện không cần thiết rồi thử bật máy lại.</li><li><strong>Thực hiện xả nguồn theo hướng dẫn model:</strong> nếu nhà sản xuất có hướng dẫn power reset, làm theo đúng hướng dẫn; không áp dụng một tổ hợp phím cho mọi máy.</li><li><strong>Quan sát dấu hiệu:</strong> ghi lại đèn báo, tiếng quạt, tiếng bíp và việc máy có tự tắt hay không.</li><li><strong>Chuyển kiểm tra phần cứng:</strong> nếu vẫn không có phản hồi, cần kiểm tra sạc, jack nguồn, pin và mạch nguồn bằng dụng cụ phù hợp.</li></ol>
+</div>
+<div class="detail-note">Không tự tháo máy hoặc đo mạch nếu chưa được hướng dẫn và chưa có dụng cụ phù hợp.</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi pc" data-keywords="màn hình xanh bsod blue screen lỗi driver stop code" data-level="tu-sua tho" data-problem="manhinh">
+<div class="post-meta">
+<span class="post-category manhinh">Màn hình</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Màn hình xanh chết chóc (BSOD) — đọc mã lỗi và khắc phục</h2>
+<p class="post-excerpt">BSOD xuất hiện ngẫu nhiên hoặc sau khi cài driver? Hướng dẫn đọc mã lỗi Stop Code và xử lý từng trường hợp cụ thể.</p>
+<div class="post-tags">
+<span class="ptag">Tất cả hãng</span><span class="ptag">Windows 10/11</span>
+</div>
+<button class="post-toggle" data-target="detail-2" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-2">
+<div class="detail-block">
+<h4>Các mã lỗi thường gặp</h4>
+<ul>
+<li>IRQL_NOT_LESS_OR_EQUAL → có thể liên quan driver hoặc truy cập bộ nhớ; cần xem bối cảnh và nhật ký lỗi.</li>
+<li><code>MEMORY_MANAGEMENT</code> → RAM bị lỗi hoặc xung đột</li>
+<li><code>CRITICAL_PROCESS_DIED</code> → File hệ thống Windows bị hỏng</li>
+<li>PAGE_FAULT_IN_NONPAGED_AREA → có thể liên quan driver, RAM hoặc hệ thống; mã lỗi đơn lẻ chưa xác định được linh kiện hỏng.</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Cách xử lý</h4>
+<ol>
+<li>Boot vào <strong>Safe Mode</strong> (Shift + Restart → Troubleshoot → Startup Settings → F4)</li>
+<li>Gỡ driver/phần mềm vừa cài trước khi lỗi xuất hiện</li>
+<li>CMD (Admin): <code>sfc /scannow</code></li>
+<li>Tiếp: <code>DISM /Online /Cleanup-Image /RestoreHealth</code></li>
+<li>Kiểm tra RAM: Win + R → <code>mdsched.exe</code> → Restart now</li>
+</ol>
+</div>
+<div class="detail-note">Sao lưu dữ liệu khi có thể. Chỉ gỡ driver hoặc chạy lệnh sửa hệ thống khi hiểu tác động và có quyền thực hiện.</div></div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi" data-keywords="màn hình sọc nhòe đốm đen flicker nhấp nháy" data-level="tho" data-problem="manhinh">
+<div class="post-meta">
+<span class="post-category manhinh">Màn hình</span>
+<span class="post-level tho">🔧 Cần thợ</span>
+</div>
+<h2 class="post-title">Màn hình laptop bị sọc, nhòe màu, hoặc nhấp nháy liên tục</h2>
+<p class="post-excerpt">Sọc ngang/dọc trên màn hình, màu loang lổ, hình ảnh flicker — cách phân biệt lỗi do cáp, tấm nền hay chip đồ họa.</p>
+<div class="post-tags">
+<span class="ptag">Dell</span><span class="ptag">HP</span><span class="ptag">Asus</span><span class="ptag">Lenovo</span>
+</div>
+<button class="post-toggle" data-target="detail-3" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-3">
+<div class="detail-block">
+<h4>Test nhanh bằng màn hình ngoài</h4>
+<ul>
+<li>Cắm HDMI hoặc USB-C ra tivi/màn hình ngoài</li>
+<li><strong>Màn ngoài OK, màn laptop lỗi</strong> → Cáp hoặc tấm nền LCD hỏng</li>
+<li>Nếu màn hình ngoài cũng lỗi, cần kiểm tra thêm driver, cấu hình hiển thị và phần cứng; chưa thể kết luận GPU hỏng chỉ từ phép thử này.</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Hướng xử lý</h4>
+<ol>
+<li>Cập nhật hoặc rollback driver đồ họa trong Device Manager</li>
+<li>Sọc chỉ khi cử động màn hình → Cáp đứt/lỏng → Thay cáp</li>
+<li>Sọc cố định → Tấm nền LCD hỏng → Thay màn hình</li>
+<li>Nếu nghi lỗi GPU hoặc mainboard, ghi nhận triệu chứng và chuyển kỹ thuật viên chuyên trách.</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi pc" data-keywords="chậm đơ lag ì ạch startup chậm máy tính chạy chậm disk 100" data-level="tu-sua" data-problem="hieunang">
+<div class="post-meta">
+<span class="post-category hieunang">Hiệu năng</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Laptop chạy chậm, đơ, khởi động mất 5–10 phút — 5 cách khắc phục</h2>
+<p class="post-excerpt">CPU hoặc Disk ở mức 100% liên tục, mở file mất vài giây, chuột lag. Hầu hết có thể tự sửa tại nhà không cần mang đi thợ.</p>
+<div class="post-tags">
+<span class="ptag">Windows 10</span><span class="ptag">Windows 11</span><span class="ptag">Tất cả hãng</span>
+</div>
+<button class="post-toggle" data-target="detail-4" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-4">
+<div class="detail-block">
+<h4>Tìm nguyên nhân nhanh</h4>
+<ul>
+<li>Ctrl + Shift + Esc → Task Manager → Xem cột CPU, Memory, Disk</li>
+<li>Disk 100% liên tục → HDD cũ hoặc Windows Update ngầm</li>
+<li>CPU 100% → Process lạ chạy ngầm (có thể là virus)</li>
+<li>Memory đầy → Thiếu RAM, cần nâng cấp</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Xử lý theo thứ tự</h4>
+<ol>
+<li><strong>Tắt app khởi động cùng Windows:</strong> Task Manager → tab Startup → Disable hết app không cần</li>
+<li><strong>Quét virus:</strong> Windows Security → Quick Scan</li>
+<li><strong>Dọn rác ổ C:</strong> Win + R → <code>cleanmgr</code></li>
+<li><strong>Tắt hiệu ứng:</strong> Control Panel → System → Advanced → Performance Settings → Best performance</li>
+<li>Nâng cấp HDD lên SSD có thể cải thiện thời gian khởi động và mở ứng dụng; mức cải thiện phụ thuộc cấu hình và tình trạng máy.</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi pc" data-keywords="quá nóng tắt đột ngột nhiệt độ cao quạt kêu to bụi thermal throttling" data-level="tu-sua" data-problem="nhiet">
+<div class="post-meta">
+<span class="post-category nhiet">Quá nhiệt</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Laptop nóng bất thường, quạt hú to, tự tắt khi dùng nặng</h2>
+<p class="post-excerpt">Nhiệt độ CPU/GPU vượt 90°C, máy tự shutdown để bảo vệ linh kiện. Nguyên nhân phổ biến nhất là bụi tích tụ và keo tản nhiệt khô.</p>
+<div class="post-tags">
+<span class="ptag">Asus ROG</span><span class="ptag">Lenovo Legion</span><span class="ptag">Acer Nitro</span><span class="ptag">Dell XPS</span>
+</div>
+<button class="post-toggle" data-target="detail-5" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-5">
+<div class="detail-block">
+<h4>Kiểm tra nhiệt độ</h4>
+<ul>
+<li>Tải <strong>HWMonitor</strong> (miễn phí) → xem CPU Package và GPU Temperature</li>
+<li>Đánh giá nhiệt độ theo model, mức tải và thông số của nhà sản xuất; một con số đơn lẻ không đủ để kết luận máy quá nhiệt.</li>
+<li>Tải nhẹ: CPU dưới 70°C là OK</li>
+<li>Đánh giá nhiệt độ theo model, mức tải và thông số của nhà sản xuất; một con số đơn lẻ không đủ để kết luận máy quá nhiệt.</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Cách xử lý</h4>
+<ol>
+<li>Không đặt máy trên đệm/chăn — luôn dùng mặt cứng phẳng</li>
+<li>Kiểm tra khe hút/xả gió và đặt máy trên bề mặt phẳng, thông thoáng. Không thổi khí mạnh làm quạt quay quá tốc độ.</li>
+<li>Mở máy: vệ sinh quạt, heatsink, thay keo tản nhiệt CPU/GPU</li>
+<li>Sau vệ sinh nhiệt độ thường giảm 15–25°C</li>
+<li>Tần suất vệ sinh phụ thuộc môi trường bụi, thời lượng sử dụng và tình trạng nhiệt; kiểm tra khi có dấu hiệu quạt ồn hoặc nhiệt độ bất thường.</li>
+</ol>
+</div>
+<div class="detail-note">Mở máy, vệ sinh quạt hoặc thay keo tản nhiệt chỉ thực hiện khi có hướng dẫn, dụng cụ và được phép theo quy trình tại cơ sở.</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi pc" data-keywords="wifi không kết nối mất wifi mạng dấu x vàng không có internet" data-level="tu-sua" data-problem="mang">
+<div class="post-meta">
+<span class="post-category mang">Mạng / WiFi</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Mất WiFi, biểu tượng mạng có dấu X hoặc chấm vàng</h2>
+<p class="post-excerpt">Laptop không tìm thấy WiFi, kết nối rồi lại mất, hoặc báo "No Internet" trong khi thiết bị khác vẫn dùng bình thường.</p>
+<div class="post-tags">
+<span class="ptag">Lenovo IdeaPad</span><span class="ptag">Asus TUF</span><span class="ptag">Dell</span><span class="ptag">Windows 11</span>
+</div>
+<button class="post-toggle" data-target="detail-6" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-6">
+<div class="detail-block">
+<h4>Thử theo thứ tự này</h4>
+<ol>
+<li>Tắt/bật lại WiFi bằng phím Fn + phím WiFi</li>
+<li>Khởi động lại router và laptop</li>
+<li>CMD (Admin): <code>ipconfig /flushdns</code></li>
+<li>Chỉ dùng Network Reset sau các bước đơn giản hơn; thao tác này có thể xóa một số cấu hình mạng đã lưu.</li>
+<li>Device Manager → Network Adapters → Uninstall card WiFi → Restart</li>
+<li>Tải driver WiFi mới từ trang chủ hãng cài lại</li>
+</ol>
+</div>
+<div class="detail-note">🔧 Sau cài lại driver vẫn không thấy WiFi → Card WiFi lỏng hoặc hỏng, cần thợ kiểm tra.</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi" data-keywords="pin không sạc chai pin sụt nhanh plugged not charging pin phồng" data-level="tu-sua tho" data-problem="pin">
+<div class="post-meta">
+<span class="post-category pin">Pin / Sạc</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Pin laptop không sạc lên, báo "Plugged in, not charging"</h2>
+<p class="post-excerpt">Cắm sạc nhưng pin không tăng %, sụt nhanh bất thường, hoặc pin phồng. Cách phân biệt lỗi phần mềm và lỗi phần cứng.</p>
+<div class="post-tags">
+<span class="ptag">Tất cả hãng</span><span class="ptag">Windows 10/11</span>
+</div>
+<button class="post-toggle" data-target="detail-7" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-7">
+<div class="detail-block">
+<h4>Kiểm tra phần mềm trước</h4>
+<ul>
+<li><strong>Lenovo Vantage:</strong> Tìm "Conservation Mode" — nếu bật sẽ giới hạn sạc ở 60%</li>
+<li><strong>Asus MyASUS:</strong> Battery Care Mode</li>
+<li><strong>Dell / HP:</strong> Battery Health Charging trong app hãng</li>
+<li>Tắt chế độ này mà vẫn không sạc → lỗi phần cứng</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Kiểm tra sức khỏe pin</h4>
+<ol>
+<li>CMD (Admin): <code>powercfg /batteryreport /output "C:\pin.html"</code></li>
+<li>Mở file C:\pin.html → So sánh "Design Capacity" vs "Full Charge Capacity"</li>
+<li>So sánh Design Capacity và Full Charge Capacity trong battery report để tham khảo; kết luận chai pin cần kết hợp với thời lượng sử dụng và chẩn đoán của hãng.</li>
+<li><strong>Pin phồng:</strong> Nguy hiểm — không dùng tiếp, mang thợ ngay</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi pc" data-keywords="ổ cứng hỏng bad sector hdd ssd chậm kêu lạch cạch" data-level="tu-sua tho" data-problem="ocung">
+<div class="post-meta">
+<span class="post-category ocung">Ổ cứng</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Ổ cứng có bad sector, kêu tiếng lạ — cách kiểm tra và xử lý</h2>
+<p class="post-excerpt">HDD phát tiếng "lạch cạch", máy đơ khi mở file, Windows báo lỗi phân vùng. Kiểm tra sức khỏe ổ và quyết định có cần thay không.</p>
+<div class="post-tags">
+<span class="ptag">HDD</span><span class="ptag">SSD</span><span class="ptag">NVMe</span>
+</div>
+<button class="post-toggle" data-target="detail-8" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-8">
+<div class="detail-block">
+<h4>Kiểm tra với CrystalDiskInfo</h4>
+<ul>
+<li>🔵 <strong>Good</strong> → Bình thường</li>
+<li>🟡 <strong>Caution</strong> → Backup dữ liệu ngay</li>
+<li>🔴 <strong>Bad</strong> → Nguy hiểm, backup NGAY LẬP TỨC</li>
+<li>Chú ý: Reallocated Sectors, Uncorrectable Errors, Pending Sectors</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Xử lý</h4>
+<ol>
+<li><strong>Backup dữ liệu TRƯỚC</strong> khi làm bất cứ điều gì</li>
+<li><strong>Không chạy sửa lỗi ngay:</strong> nếu ổ có tiếng kêu lạ, mất kết nối hoặc báo sức khỏe xấu, ưu tiên ngừng sử dụng và báo người phụ trách để bảo vệ dữ liệu.</li>
+<li>HDD kêu lạch → Đầu đọc đang hỏng — backup ngay, không chần chừ</li>
+<li>Nếu cần thay ổ, xác nhận tình trạng sao lưu và phương án cài lại/di chuyển dữ liệu với khách trước khi thao tác.</li>
+</ol>
+</div>
+<div class="detail-note">Thông báo nguy cơ mất dữ liệu trước khi kiểm tra ổ có dấu hiệu hư hỏng. Không cam kết cứu được dữ liệu.</div></div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi" data-keywords="bàn phím liệt phím không gõ touchpad không hoạt động loạn phím đổ nước" data-level="tu-sua tho" data-problem="banphim">
+<div class="post-meta">
+<span class="post-category banphim">Bàn phím</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Bàn phím hoặc touchpad không hoạt động / gõ ra ký tự sai</h2>
+<p class="post-excerpt">Một số phím không bấm được, touchpad không di chuyển, hoặc gõ ra ký tự khác. Kiểm tra từ phần mềm đến phần cứng.</p>
+<div class="post-tags">
+<span class="ptag">Asus</span><span class="ptag">Lenovo</span><span class="ptag">HP</span><span class="ptag">Dell</span>
+</div>
+<button class="post-toggle" data-target="detail-9" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-9">
+<div class="detail-block">
+<h4>Kiểm tra nhanh</h4>
+<ul>
+<li>Phím tắt <strong>Fn + F1–F12</strong> có biểu tượng touchpad — có thể bị khoá vô tình</li>
+<li>Cắm bàn phím ngoài USB: nếu gõ được → lỗi bàn phím vật lý hoặc driver</li>
+<li>Num Lock bật có thể làm một số phím ra số thay vì chữ</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Xử lý theo tình huống</h4>
+<ol>
+<li><strong>Lỗi driver:</strong> Device Manager → Keyboards → Uninstall → Restart</li>
+<li><strong>Bụi kẹt:</strong> Úp ngược laptop, gõ nhẹ, thổi khí nén vào khe phím</li>
+<li><strong>Nếu bị đổ nước:</strong> tắt máy ngay nếu có thể, rút sạc và không bật thử lại; chuyển kỹ thuật viên kiểm tra, vì để khô 48 giờ không đảm bảo an toàn.</li>
+<li><strong>Phím liệt hẳn:</strong> Thay bàn phím mới</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi pc" data-keywords="ram lỗi bíp bíp màn hình đen không lên hình ram hỏng" data-level="tu-sua" data-problem="ram">
+<div class="post-meta">
+<span class="post-category ram">RAM</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Máy kêu tiếng bíp khi bật, màn hình đen — lỗi RAM</h2>
+<p class="post-excerpt">PC kêu bíp nhiều tiếng khi bật nguồn, laptop bật lên đèn nhưng màn hình không lên hình. Cách kiểm tra và vệ sinh RAM tại nhà.</p>
+<div class="post-tags">
+<span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Tất cả hãng</span>
+</div>
+<button class="post-toggle" data-target="detail-10" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-10">
+<div class="detail-block">
+<h4>Giải mã tiếng bíp (PC)</h4>
+<ul>
+<li>1 tiếng bíp ngắn → OK, khởi động bình thường</li>
+<li>Bíp liên tục hoặc 3 tiếng → Lỗi RAM</li>
+<li>5–7 tiếng → Lỗi CPU hoặc mainboard</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Cách xử lý</h4>
+<ol>
+<li>Tắt máy, rút điện hoàn toàn</li>
+<li><strong>Lắp lại RAM:</strong> tắt máy, ngắt điện và làm theo quy trình an toàn; kiểm tra khe cắm, sau đó thử từng thanh nếu có thể. Không chà chân tiếp xúc bằng tẩy.</li>
+<li>Thổi bụi khe cắm, cắm lại cho chắc (nghe tiếng click)</li>
+<li>Nếu 2 RAM: thử từng cái một để xác định cái hỏng</li>
+<li>Thử đổi khe cắm khác</li>
+<li>Kiểm tra sâu: boot từ USB MemTest86, chạy qua đêm</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer apple msi pc" data-keywords="windows lỗi virus malware cài lại windows reset pc phần mềm hỏng loop" data-level="tu-sua" data-problem="phanmem">
+<div class="post-meta">
+<span class="post-category phanmem">Phần mềm</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Windows bị lỗi nặng — khi nào Reset, khi nào cài lại</h2>
+<p class="post-excerpt">Windows khởi động vào loop, bị virus nặng, ứng dụng không mở được. Phân biệt khi nào dùng Reset PC và khi nào phải cài mới hoàn toàn.</p>
+<div class="post-tags">
+<span class="ptag">Windows 10</span><span class="ptag">Windows 11</span>
+</div>
+<button class="post-toggle" data-target="detail-11" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-11">
+<div class="detail-block">
+<h4>Thứ tự ưu tiên xử lý</h4>
+<ol>
+<li><strong>Nhẹ — Sửa file hệ thống:</strong> CMD (Admin) → <code>sfc /scannow</code> rồi <code>DISM /Online /Cleanup-Image /RestoreHealth</code></li>
+<li><strong>Trung bình — System Restore:</strong> Search "Create a restore point" → System Restore → chọn mốc trước khi lỗi</li>
+<li><strong>Nặng — Reset PC (giữ file):</strong> Settings → System → Recovery → Reset this PC → Keep my files</li>
+<li><strong>Nặng nhất — Cài lại sạch:</strong> Tạo USB boot bằng Media Creation Tool</li>
+</ol>
+</div>
+<div class="detail-note">⚠ Backup dữ liệu ra ổ ngoài hoặc Google Drive TRƯỚC khi Reset hoặc cài lại.</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi pc" data-keywords="không có âm thanh mất tiếng loa hỏng driver âm thanh realtek" data-level="tu-sua" data-problem="am-thanh">
+<div class="post-meta">
+<span class="post-category am-thanh">Âm thanh</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Laptop mất âm thanh, không có tiếng — cách sửa từng bước</h2>
+<p class="post-excerpt">Loa laptop không phát âm thanh, biểu tượng loa có dấu X, hoặc âm thanh ngắt quãng. Phần lớn do driver và có thể tự sửa.</p>
+<div class="post-tags">
+<span class="ptag">Realtek Audio</span><span class="ptag">Tất cả hãng</span>
+</div>
+<button class="post-toggle" data-target="detail-12" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-12">
+<div class="detail-block">
+<h4>Kiểm tra cơ bản</h4>
+<ul>
+<li>Chuột phải biểu tượng loa → Open Volume Mixer → Không bị mute</li>
+<li>Kiểm tra đang output đúng thiết bị: Sound Settings → Output device</li>
+<li>Cắm tai nghe — nếu có tiếng qua tai nghe thì loa laptop hỏng vật lý</li>
+<li>Chuột phải loa → Troubleshoot sound problems</li>
+</ul>
+</div>
+<div class="detail-block">
+<h4>Cài lại driver âm thanh</h4>
+<ol>
+<li>Device Manager → Sound, video and game controllers</li>
+<li>Chuột phải Realtek (hoặc Intel) Audio → Uninstall device</li>
+<li>Restart → Windows tự cài lại driver</li>
+<li>Hoặc tải driver Audio từ trang hãng laptop theo đúng model</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi pc" data-keywords="camera không hoạt động usb không nhận webcam zoom teams" data-level="tu-sua" data-problem="camera">
+<div class="post-meta">
+<span class="post-category camera">Camera / USB</span>
+<span class="post-level tu-sua">✔ Tự sửa được</span>
+</div>
+<h2 class="post-title">Camera không hoạt động trên Zoom/Teams, cổng USB không nhận</h2>
+<p class="post-excerpt">Webcam hiện lỗi trên ứng dụng họp, USB cắm vào không thấy thiết bị. Phần lớn do quyền truy cập hoặc driver.</p>
+<div class="post-tags">
+<span class="ptag">Zoom</span><span class="ptag">Microsoft Teams</span><span class="ptag">Windows 11</span>
+</div>
+<button class="post-toggle" data-target="detail-13" type="button">Xem chi tiết ↓</button>
+<div class="post-detail" id="detail-13">
+<div class="detail-block">
+<h4>Camera không hoạt động</h4>
+<ol>
+<li>Settings → Privacy &amp; Security → Camera → Bật "Camera access" và cho phép app</li>
+<li>Kiểm tra phím tắt camera (Fn + F tắt camera trên một số hãng)</li>
+<li>Device Manager → Cameras → Uninstall → Restart</li>
+<li>Tải driver camera từ trang chủ hãng laptop</li>
+</ol>
+</div>
+<div class="detail-block">
+<h4>USB không nhận thiết bị</h4>
+<ol>
+<li>Thử cắm vào cổng USB khác trên máy</li>
+<li>Device Manager → Universal Serial Bus controllers → Scan for hardware changes</li>
+<li>Nếu nhiều cổng USB cùng không nhận, ghi nhận thiết bị lỗi và mã lỗi trong Device Manager; chỉ gỡ/cài lại controller khi có hướng dẫn phù hợp.</li>
+<li>Kiểm tra cổng USB có bị cong/vỡ cơ học không</li>
+</ol>
+</div>
+</div>
+</article>
+<article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="sau cài windows driver device manager unknown device kiểm tra âm thanh wifi bluetooth touchpad độ phân giải" data-level="tu-sua" data-problem="phanmem">
+<div class="post-meta">
+<span class="post-category phanmem">Windows</span>
+<span class="post-level tu-sua">✓ Kiểm tra cơ bản</span>
+</div>
+<h2 class="post-title">Kiểm tra máy sau khi cài Windows và driver</h2>
+<p class="post-excerpt">Dùng checklist để tránh bỏ sót thiết bị chưa nhận driver hoặc chức năng cơ bản chưa hoạt động sau khi cài hệ điều hành.</p>
+<div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div>
+<button aria-controls="detail-14" aria-expanded="false" class="post-toggle" data-target="detail-14" type="button">Xem chi tiết ↓</button>
+<div aria-label="Chi tiết: Kiểm tra máy sau khi cài Windows và driver" class="post-detail" hidden="" id="detail-14"><div class="detail-block"><h4>Kiểm tra trong Windows</h4><ol><li><strong>Device Manager:</strong> xem có thiết bị Unknown device hoặc biểu tượng cảnh báo màu vàng hay không.</li><li><strong>Mạng:</strong> thử kết nối Wi-Fi hoặc Ethernet; nếu thiếu adapter, kiểm tra model máy và driver mạng phù hợp.</li><li><strong>Âm thanh và hình ảnh:</strong> phát thử âm thanh, kiểm tra độ phân giải và độ sáng màn hình.</li><li><strong>Thiết bị nhập:</strong> thử bàn phím, touchpad và các cổng USB đang có thể kiểm tra.</li><li><strong>Windows Update:</strong> kiểm tra cập nhật còn chờ; với driver đặc thù, ưu tiên trang hỗ trợ chính thức của hãng.</li></ol></div><div class="detail-block"><h4>Ghi nhận trước khi bàn giao</h4><ul><li>Ghi lại những chức năng đã kiểm tra và những mục chưa thể xác minh.</li><li>Khởi động lại máy một lần để xác nhận driver và thiết lập vẫn hoạt động sau khi khởi động.</li></ul></div><div class="detail-note">Không tải driver từ trang không rõ nguồn gốc và không cập nhật BIOS chỉ để xử lý một lỗi driver thông thường.</div></div>
+</article>
+<article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="pc không xuất hình no signal quạt quay đèn sáng màn hình đen ram gpu card đồ họa cáp màn hình post" data-level="tho" data-problem="manhinh">
+<div class="post-meta">
+<span class="post-category manhinh">Màn hình</span>
+<span class="post-level tho">🔧 Cần thợ</span>
+</div>
+<h2 class="post-title">PC bật nguồn nhưng không xuất hình — kiểm tra theo thứ tự</h2>
+<p class="post-excerpt">Quạt và đèn vẫn chạy nhưng màn hình không có tín hiệu. Cần phân biệt lỗi màn hình/cáp, RAM, card đồ họa và quá trình POST trước khi kết luận hỏng linh kiện.</p>
+<div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div>
+<button aria-controls="detail-15" aria-expanded="false" class="post-toggle" data-target="detail-15" type="button">Xem chi tiết ↓</button>
+<div aria-label="Chi tiết: PC bật nguồn nhưng không xuất hình — kiểm tra theo thứ tự" class="post-detail" hidden="" id="detail-15"><div class="detail-block"><h4>Quan sát ban đầu</h4><ul><li>Kiểm tra màn hình đã bật nguồn, chọn đúng ngõ vào HDMI/DisplayPort và dây tín hiệu cắm chắc.</li><li>Nếu máy có card đồ họa rời, cắm màn hình vào cổng xuất hình của card; không mặc định cổng trên mainboard sẽ hoạt động.</li><li>Ghi nhận máy có tự khởi động lại, phát tiếng bíp hoặc báo đèn chẩn đoán hay không.</li></ul></div><div class="detail-block"><h4>Khoanh vùng từng bước</h4><ol><li><strong>Thử dây và màn hình khác:</strong> dùng dây/màn hình đã biết hoạt động để loại trừ thiết bị ngoại vi.</li><li><strong>Tắt máy và ngắt điện:</strong> chỉ sau đó mới kiểm tra lại việc lắp RAM hoặc card rời; tránh tháo lắp khi máy đang có điện.</li><li><strong>Kiểm tra RAM:</strong> nếu có nhiều thanh, thử từng thanh và từng khe theo hướng dẫn của mainboard; không dùng vật mài chân tiếp xúc.</li><li><strong>Kiểm tra card đồ họa:</strong> đảm bảo card được cắm hết khe và dây nguồn PCIe được kết nối đúng nếu card yêu cầu.</li><li><strong>Dừng khi chưa xác định được lỗi:</strong> ghi lại triệu chứng và cấu hình để chuyển kỹ thuật viên có thiết bị kiểm tra phù hợp.</li></ol></div><div class="detail-note">Quạt quay không chứng minh card đồ họa hoặc mainboard hoạt động bình thường. Không kết luận hỏng GPU chỉ dựa trên việc không có hình.</div></div>
+</article>
+<article class="post-card" data-brand="all dell hp asus lenovo acer msi" data-keywords="laptop màn hình đen có đèn nguồn quạt quay không hiển thị hdmi màn ngoài độ sáng" data-level="tho" data-problem="manhinh"><div class="post-meta"><span class="post-category manhinh">Màn hình</span><span class="post-level tho">🔧 Cần thợ</span></div><h2 class="post-title">Laptop bật nguồn nhưng màn hình đen — phân biệt lỗi hiển thị</h2><p class="post-excerpt">Máy có đèn hoặc quạt nhưng không thấy hình. Kiểm tra màn ngoài, độ sáng, dấu hiệu khởi động và kết nối trước khi kết luận lỗi màn hình.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-16" aria-expanded="false" class="post-toggle" data-target="detail-16" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Laptop bật nguồn nhưng màn hình đen — phân biệt lỗi hiển thị" class="post-detail" hidden="" id="detail-16" role="region"><div class="detail-block"><h4>Kiểm tra cơ bản</h4><ol><li><strong>Tăng độ sáng và kiểm tra phím màn hình:</strong> thử phím chức năng theo biểu tượng trên model máy.</li><li><strong>Thử màn hình ngoài:</strong> kết nối HDMI/USB-C nếu máy hỗ trợ và chọn đúng input trên màn hình ngoài.</li><li><strong>Quan sát dấu hiệu khởi động:</strong> kiểm tra đèn Caps Lock, âm thanh Windows hoặc phản hồi bàn phím nếu có.</li><li><strong>Ghi nhận kết quả:</strong> nếu màn ngoài có hình nhưng màn trong không có, cần kiểm tra tiếp màn hình, cáp và đèn nền; chưa thể kết luận linh kiện nào hỏng.</li></ol></div><div class="detail-note">Không bẻ gập màn hình hoặc tự tháo cáp màn hình khi máy đang có nguồn.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="ram treo máy bsod memory management mdsched windows memory diagnostic memtest" data-level="tho" data-problem="ram"><div class="post-meta"><span class="post-category ram">RAM</span><span class="post-level tho">🔧 Cần thợ</span></div><h2 class="post-title">Kiểm tra RAM khi máy treo, BSOD hoặc khởi động không ổn định</h2><p class="post-excerpt">Bắt đầu từ dấu hiệu và công cụ có sẵn trong Windows; chỉ tháo lắp RAM khi được hướng dẫn và đã ngắt nguồn.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-17" aria-expanded="false" class="post-toggle" data-target="detail-17" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Kiểm tra RAM khi máy treo, BSOD hoặc khởi động không ổn định" class="post-detail" hidden="" id="detail-17" role="region"><div class="detail-block"><h4>Dấu hiệu cần ghi nhận</h4><ul><li>Máy treo hoặc tự khởi động lại không theo quy luật.</li><li>Xuất hiện BSOD với mã lỗi liên quan bộ nhớ; mã lỗi chỉ là gợi ý, không chứng minh RAM chắc chắn hỏng.</li><li>Máy không nhận đủ dung lượng RAM sau khi thay hoặc lắp thêm.</li></ul></div><div class="detail-block"><h4>Các bước kiểm tra</h4><ol><li><strong>Kiểm tra dung lượng nhận được:</strong> mở Task Manager → Performance → Memory hoặc xem trong BIOS/UEFI.</li><li><strong>Chạy công cụ Windows:</strong> Win + R → mdsched.exe, lưu công việc trước khi khởi động lại để kiểm tra.</li><li><strong>Nếu vẫn nghi ngờ:</strong> ghi lại mã lỗi và kết quả kiểm tra; kỹ thuật viên có thể thử từng thanh/khe hoặc dùng công cụ boot chuyên dụng.</li><li><strong>Sau khi lắp lại:</strong> kiểm tra máy nhận đúng dung lượng và chạy ổn định.</li></ol></div><div class="detail-note">Không kết luận RAM hỏng chỉ từ một lần BSOD. Trước khi tháo RAM, tắt máy và ngắt nguồn theo hướng dẫn model.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="ssd hdd smart crystal disk info sức khỏe ổ cứng bad sector backup dữ liệu windows" data-level="tu-sua" data-problem="ocung"><div class="post-meta"><span class="post-category ocung">Ổ cứng</span><span class="post-level tu-sua">✓ Kiểm tra cơ bản</span></div><h2 class="post-title">Kiểm tra sức khỏe SSD/HDD trước khi cài lại Windows</h2><p class="post-excerpt">Máy chậm hoặc báo lỗi khởi động cần kiểm tra tình trạng ổ và dữ liệu trước khi quyết định cài lại hệ điều hành.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-18" aria-expanded="false" class="post-toggle" data-target="detail-18" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Kiểm tra sức khỏe SSD/HDD trước khi cài lại Windows" class="post-detail" hidden="" id="detail-18" role="region"><div class="detail-block"><h4>Trình tự kiểm tra</h4><ol><li><strong>Hỏi và ghi nhận triệu chứng:</strong> máy có treo khi mở file, mất ổ, báo lỗi boot hoặc phát tiếng bất thường không.</li><li><strong>Kiểm tra nhận ổ:</strong> xem BIOS/UEFI hoặc công cụ quản lý ổ có nhận đúng thiết bị không.</li><li><strong>Đọc thông tin SMART:</strong> có thể dùng CrystalDiskInfo để tham khảo trạng thái và các cảnh báo; kết quả tốt không bảo đảm ổ không thể hỏng.</li><li><strong>Bảo vệ dữ liệu:</strong> nếu ổ còn truy cập được, ưu tiên sao lưu dữ liệu quan trọng trước các thao tác sửa chữa.</li><li><strong>Ghi nhận kết quả:</strong> chụp lại thông tin model, dung lượng và cảnh báo để báo người phụ trách.</li></ol></div><div class="detail-note">Nếu ổ phát tiếng kêu lạ, thường xuyên ngắt kết nối hoặc dữ liệu rất quan trọng, hạn chế bật máy và không chạy các thao tác sửa ổ tùy tiện.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="máy chậm lag đơ task manager cpu memory disk startup dung lượng ổ windows" data-level="tu-sua" data-problem="hieunang"><div class="post-meta"><span class="post-category hieunang">Hiệu năng</span><span class="post-level tu-sua">✓ Kiểm tra cơ bản</span></div><h2 class="post-title">Quy trình kiểm tra máy chậm trước khi đề xuất nâng cấp</h2><p class="post-excerpt">Không mặc định máy chậm là do thiếu RAM hoặc HDD. Kiểm tra mức sử dụng tài nguyên, dung lượng trống và ứng dụng khởi động trước.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-19" aria-expanded="false" class="post-toggle" data-target="detail-19" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Quy trình kiểm tra máy chậm trước khi đề xuất nâng cấp" class="post-detail" hidden="" id="detail-19" role="region"><div class="detail-block"><h4>Các bước kiểm tra</h4><ol><li><strong>Mở Task Manager:</strong> Ctrl + Shift + Esc, quan sát CPU, Memory và Disk khi máy chậm.</li><li><strong>Kiểm tra dung lượng ổ hệ thống:</strong> xem ổ C còn bao nhiêu dung lượng trống; ghi nhận nếu gần đầy.</li><li><strong>Xem ứng dụng khởi động:</strong> kiểm tra danh sách Startup apps và chỉ tắt ứng dụng không cần thiết khi đã xác định rõ.</li><li><strong>Kiểm tra cập nhật và quét bảo mật:</strong> xem Windows Update có đang chạy hay không và dùng Windows Security khi có dấu hiệu đáng ngờ.</li><li><strong>Đánh giá sau xử lý:</strong> khởi động lại và so sánh thời gian mở máy, mức sử dụng tài nguyên trước/sau.</li></ol></div><div class="detail-note">Chỉ đề xuất nâng RAM hoặc thay HDD bằng SSD sau khi kiểm tra cấu hình, khả năng tương thích và nhu cầu sử dụng.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="device manager unknown device dấu chấm than driver windows wifi âm thanh chipset model serial" data-level="tu-sua" data-problem="phanmem"><div class="post-meta"><span class="post-category phanmem">Windows</span><span class="post-level tu-sua">✓ Kiểm tra cơ bản</span></div><h2 class="post-title">Kiểm tra driver bị thiếu hoặc lỗi trong Device Manager</h2><p class="post-excerpt">Dùng Device Manager để xác định thiết bị chưa nhận driver, sau đó tra đúng model máy thay vì cài gói driver không rõ nguồn.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-20" aria-expanded="false" class="post-toggle" data-target="detail-20" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Kiểm tra driver bị thiếu hoặc lỗi trong Device Manager" class="post-detail" hidden="" id="detail-20" role="region"><div class="detail-block"><h4>Cách xác định</h4><ol><li><strong>Mở Device Manager:</strong> nhấn chuột phải Start → Device Manager.</li><li><strong>Tìm thiết bị cảnh báo:</strong> ghi lại tên thiết bị và mã lỗi trong Properties nếu có; không phải mọi dấu chấm than đều cùng nguyên nhân.</li><li><strong>Xác định model chính xác:</strong> kiểm tra model máy hoặc mainboard trước khi tìm driver.</li><li><strong>Tải driver:</strong> ưu tiên trang hỗ trợ chính thức của hãng máy hoặc nhà sản xuất linh kiện.</li><li><strong>Cài và kiểm tra lại:</strong> khởi động lại nếu được yêu cầu, mở lại Device Manager và thử chức năng liên quan.</li></ol></div><div class="detail-note">Không dùng phần mềm “driver pack” không rõ nguồn. Không cài BIOS/firmware chỉ vì một thiết bị đang thiếu driver.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="tiếp nhận máy khách ghi nhận tình trạng ngoại quan serial phụ kiện mật khẩu dữ liệu kiểm tra ban đầu" data-level="tu-sua" data-problem="phanmem"><div class="post-meta"><span class="post-category camera">Thiết bị</span><span class="post-level tu-sua">✓ Kiểm tra cơ bản</span></div><h2 class="post-title">Checklist tiếp nhận laptop/PC trước khi kiểm tra</h2><p class="post-excerpt">Ghi lại tình trạng ban đầu giúp tránh bỏ sót lỗi có sẵn và giúp đối chiếu khi kiểm tra xong.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-21" aria-expanded="false" class="post-toggle" data-target="detail-21" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Checklist tiếp nhận laptop/PC trước khi kiểm tra" class="post-detail" hidden="" id="detail-21" role="region"><div class="detail-block"><h4>Thông tin cần ghi</h4><ul><li>Tên/model máy và phụ kiện đi kèm như sạc, dây nguồn hoặc túi đựng.</li><li>Mô tả lỗi theo lời khách hàng và thời điểm lỗi xuất hiện.</li><li>Tình trạng ngoại quan: nứt vỡ, móp, thiếu vít, dấu hiệu vào nước nếu quan sát được.</li><li>Tình trạng bật nguồn, màn hình, bàn phím, touchpad, cổng kết nối và sạc nếu kiểm tra được.</li><li>Trao đổi với khách về dữ liệu quan trọng và phạm vi kiểm tra trước khi thao tác.</li></ul></div><div class="detail-block"><h4>Khi bắt đầu kiểm tra</h4><ol><li><strong>Xác nhận tình trạng ban đầu:</strong> không mặc định mọi lỗi đều do nguyên nhân khách mô tả.</li><li><strong>Ghi lại kết quả:</strong> phân biệt rõ mục đã kiểm tra, mục chưa kiểm tra và mục chưa xác định được nguyên nhân.</li><li><strong>Báo người phụ trách:</strong> nếu phát hiện dấu hiệu bất thường hoặc cần tháo máy sâu, xin hướng dẫn trước khi tiếp tục.</li></ol></div><div class="detail-note">Không ghi hoặc lưu mật khẩu cá nhân không cần thiết. Không tự ý truy cập, sao chép hay xóa dữ liệu của khách.</div></div></article><article class="post-card" data-brand="all dell hp asus lenovo acer msi" data-keywords="sau vệ sinh lắp ráp laptop quạt nhiệt độ ốc vít wifi bàn phím touchpad kiểm thử" data-level="tho" data-problem="nhiet"><div class="post-meta"><span class="post-category nhiet">Nhiệt độ</span><span class="post-level tho">🔧 Cần thợ</span></div><h2 class="post-title">Kiểm tra sau khi vệ sinh hoặc lắp lại laptop</h2><p class="post-excerpt">Sau khi hoàn tất công việc, kiểm tra lại các chức năng liên quan và so sánh với tình trạng ban đầu đã ghi nhận.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-22" aria-expanded="false" class="post-toggle" data-target="detail-22" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: Kiểm tra sau khi vệ sinh hoặc lắp lại laptop" class="post-detail" hidden="" id="detail-22" role="region"><div class="detail-block"><h4>Danh sách kiểm tra sau lắp ráp</h4><ul><li>Kiểm tra ngoại quan, các vít và nắp đáy đã lắp đúng vị trí.</li><li>Bật máy và xác nhận máy khởi động bình thường.</li><li>Kiểm tra quạt có quay bất thường hoặc phát tiếng cọ xát hay không.</li><li>Thử Wi-Fi, âm thanh, bàn phím, touchpad và các cổng đã can thiệp hoặc tháo lắp.</li><li>Quan sát nhiệt độ khi máy chạy nhẹ; so sánh theo model và tình trạng trước khi vệ sinh nếu có số liệu.</li><li>Ghi nhận vấn đề còn tồn tại và báo người phụ trách trước khi bàn giao.</li></ul></div><div class="detail-note">Không khẳng định nhiệt độ đã “giảm bao nhiêu độ” nếu không có số đo trước/sau trong điều kiện tương đương.</div></div></article><article class="post-card" data-brand="all pc dell hp asus lenovo acer msi" data-keywords="pc laptop tự restart automatic repair boot loop màn hình xanh windows winpe lỗi khởi động" data-level="tho" data-problem="phanmem"><div class="post-meta"><span class="post-category phanmem">Windows</span><span class="post-level tho">🔧 Cần thợ</span></div><h2 class="post-title">PC tự khởi động lại hoặc vào Automatic Repair</h2><p class="post-excerpt">Ghi nhận thời điểm xảy ra lỗi và thông báo trên màn hình; phân biệt lỗi Windows với lỗi phần cứng trước khi cài lại.</p><div class="post-tags"><span class="ptag">PC Desktop</span><span class="ptag">Laptop</span><span class="ptag">Windows</span></div><button aria-controls="detail-23" aria-expanded="false" class="post-toggle" data-target="detail-23" type="button">Xem chi tiết ↓</button><div aria-label="Chi tiết: PC tự khởi động lại hoặc vào Automatic Repair" class="post-detail" hidden="" id="detail-23" role="region"><div class="detail-block"><h4>Kiểm tra theo thứ tự</h4><ol><li><strong>Ghi lại thông báo lỗi:</strong> chụp ảnh màn hình Automatic Repair hoặc mã BSOD để tra cứu chính xác.</li><li><strong>Tháo thiết bị ngoại vi:</strong> rút USB và thiết bị không cần thiết rồi thử khởi động lại.</li><li><strong>Kiểm tra ổ đĩa và dữ liệu:</strong> nếu có dấu hiệu ổ lỗi, ưu tiên đánh giá nguy cơ dữ liệu trước khi chạy sửa chữa hoặc cài lại.</li><li><strong>Thử công cụ khôi phục:</strong> dùng Startup Repair hoặc System Restore nếu có điểm khôi phục phù hợp.</li><li><strong>Chỉ cài lại khi cần:</strong> xác nhận dữ liệu đã sao lưu và đúng ổ/phân vùng trước khi thao tác.</li></ol></div><div class="detail-note">Không chọn Format/Delete phân vùng khi chưa xác định rõ ổ đĩa và chưa có xác nhận về dữ liệu.</div></div></article></div>
+<div aria-hidden="true" class="empty-state" id="emptyState" role="status">
+<svg aria-hidden="true" fill="none" height="40" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="40"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+<p>Không tìm thấy bài viết phù hợp với bộ lọc hoặc từ khóa hiện tại.</p>
+<div class="empty-actions">
+<button class="empty-action" id="emptyClearSearch" type="button">Xóa từ khóa</button>
+<button class="empty-action" id="emptyClearAll" type="button">Xóa toàn bộ bộ lọc</button>
+</div>
+</div>
+</div>
+</section>
+<!-- QUY TRÌNH -->
+<section aria-labelledby="quy-trinh-title" class="simple-section" id="quy-trinh">
+<div class="container">
+<div class="section-title">
+<h2 id="quy-trinh-title">Quy trình sửa chữa</h2>
+<p>Thứ tự làm việc từ tiếp nhận đến bàn giao — mỗi bước có mục đích và tiêu chí chuyển tiếp rõ ràng.</p>
+</div>
+<ol class="steps-list">
+<!-- BƯỚC 1: Kiểm tra chức năng trước khi tháo máy -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">1</div>
+<div class="step-body">
+<h3>Kiểm tra chức năng toàn máy trước khi tháo</h3>
+<p>Trước khi tháo bất kỳ vít nào, bật máy lên và kiểm tra toàn bộ các chức năng cơ bản để ghi nhận tình trạng thực tế — tránh tranh chấp sau khi sửa.</p>
+<ul class="step-checklist">
+<li>🔊 <strong>Loa:</strong> phát âm thanh thử, kiểm tra cả loa trái/phải</li>
+<li>🎙️ <strong>Mic:</strong> ghi âm thử hoặc dùng Voice Recorder của Windows</li>
+<li>📷 <strong>Camera:</strong> mở ứng dụng Camera, kiểm tra hình ảnh/độ phân giải</li>
+<li>⌨️ <strong>Keyboard:</strong> gõ thử tất cả phím (dùng KeyboardTest hoặc Notepad)</li>
+<li>🖱️ <strong>Touchpad:</strong> kiểm tra di chuyển, click trái/phải, cuộn</li>
+<li>📶 <strong>Wi-Fi &amp; Bluetooth:</strong> kết nối thử mạng và thiết bị</li>
+<li>🔌 <strong>Cổng USB / HDMI:</strong> cắm thiết bị thử từng cổng</li>
+<li>🔋 <strong>Pin &amp; sạc:</strong> ghi % pin, kiểm tra nhận sạc không</li>
+</ul>
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> chức năng nào lỗi sẵn trước khi sửa, chụp ảnh/quay màn hình làm bằng chứng.</span>
+<span><strong>Chuyển bước khi:</strong> đã kiểm tra và ghi chép đủ tình trạng ban đầu.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 2: Kiểm tra BitLocker -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">2</div>
+<div class="step-body">
+<h3>Kiểm tra tình trạng mã hóa và bảo vệ dữ liệu</h3>
+<p>Trước khi sửa chữa hoặc thay đổi phần cứng, kiểm tra xem Windows có sử dụng BitLocker hoặc Device Encryption hay không. Một số thay đổi phần cứng có thể khiến máy yêu cầu Recovery Key khi khởi động. <strong>Không tự ý tắt mã hóa hoặc thay đổi thiết lập bảo mật.</strong></p><ol class="step-checklist"><li>Hỏi khách hoặc người phụ trách về tình trạng mã hóa và khả năng truy cập Recovery Key.</li><li>Nếu được phép, kiểm tra trạng thái bằng công cụ Windows phù hợp; không lưu khóa khôi phục vào ghi chú công khai.</li><li>Nếu không xác nhận được quyền truy cập dữ liệu hoặc Recovery Key, dừng thao tác có nguy cơ ảnh hưởng dữ liệu và báo người phụ trách.</li></ol>
+
+
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> tình trạng mã hóa và việc đã xác nhận Recovery Key với người có thẩm quyền hay chưa.</span>
+<span><strong>Chuyển bước khi:</strong> đã đánh giá được rủi ro đối với dữ liệu và có hướng xử lý được đồng ý.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 3: Tháo pin trước khi thay linh kiện -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">3</div>
+<div class="step-body">
+<h3>Ngắt nguồn trước khi tháo lắp linh kiện</h3>
+<p>Trước khi kiểm tra hoặc tháo lắp linh kiện bên trong, tắt máy và ngắt bộ sạc/nguồn điện. Với laptop có pin trong, chỉ ngắt kết nối pin khi đã được hướng dẫn, có dụng cụ phù hợp và thao tác nằm trong phạm vi được giao.</p><ul class="step-checklist"><li>Không tháo lắp linh kiện khi máy đang cấp nguồn.</li><li>Sử dụng dụng cụ phù hợp, tránh để vít hoặc vật kim loại rơi lên bo mạch.</li><li>Nếu pin phồng, có dấu hiệu rò rỉ hoặc máy từng vào nước, không tự xử lý tiếp; báo người phụ trách.</li></ul>
+
+
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> tình trạng nguồn, pin và các dấu hiệu bất thường quan sát được.</span>
+<span><strong>Chuyển bước khi:</strong> đã ngắt nguồn an toàn và được phép tiếp tục công việc.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 4: Kiểm tra lịch sử chỉnh sửa trước đó -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">4</div>
+<div class="step-body">
+<h3>Kiểm tra xem máy đã từng chỉnh sửa trước đó chưa</h3>
+<p>Trước khi tiến hành sửa chữa, quan sát kỹ bên trong máy để phát hiện dấu hiệu đã can thiệp trước đó. Nếu phát hiện các dấu hiệu bất thường sau đây — <strong>không tự ý chỉnh sửa tiếp</strong> mà nên chuyển ra tiệm chuyên để kiểm tra.</p>
+<ul class="step-checklist">
+<li>🔧 <strong>Vít bị hỏng đầu / mất vít:</strong> dấu hiệu đã từng mở máy</li>
+<li>🛠️ <strong>Dây nối lạ / dây gia cố:</strong> ai đó đã thêm dây không nguyên bản</li>
+<li>🔩 <strong>Điểm hàn lại trên mainboard:</strong> chân IC bị hàn lại, có vết chì mới</li>
+<li>📦 <strong>Linh kiện không nguyên bản:</strong> RAM, pin, SSD không khớp model</li>
+<li>🩹 <strong>Băng dính che phủ bất thường:</strong> che connector hoặc vùng mạch lạ</li>
+<li>💧 <strong>Vết oxy hóa / ẩm ướt cũ:</strong> từng vào nước chưa được xử lý đúng</li>
+</ul>
+<div class="step-detail-box step-detail-warn">
+<strong>⚠️ Nếu phát hiện bất kỳ dấu hiệu trên:</strong>
+<ul>
+<li>Không tự ý tháo thêm hoặc hàn lại — rủi ro cao gây hỏng nặng hơn</li>
+<li>Chụp ảnh lại toàn bộ bên trong máy trước khi lắp lại</li>
+<li>Thông báo cho khách hàng về tình trạng thực tế</li>
+<li>Nếu phát hiện dấu hiệu sửa chữa phức tạp hoặc hư hỏng do chất lỏng, ghi nhận và báo kỹ thuật viên phụ trách; không tự ý sửa mạch.</li>
+</ul>
+</div>
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> mô tả chi tiết các dấu hiệu bất thường phát hiện, kèm ảnh chụp.</span>
+<span><strong>Chuyển bước khi:</strong> đã ghi nhận dấu hiệu bất thường và có hướng xử lý được người phụ trách xác nhận.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 5: Thay linh kiện / sửa chữa -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">5</div>
+<div class="step-body">
+<h3>Thay thế linh kiện &amp; tiến hành sửa chữa</h3>
+<p>Sau khi đã hoàn tất các bước kiểm tra an toàn, tiến hành thay linh kiện hoặc sửa chữa theo phương án đã thống nhất với khách. Chỉ làm đúng phạm vi đã báo giá.</p>
+<ul class="step-checklist">
+<li>✅ Dùng đúng linh kiện tương thích với model máy</li>
+<li>Ghi lại linh kiện đã thay và đối chiếu model/tính tương thích theo yêu cầu của người phụ trách.</li>
+<li>✅ Đánh dấu vị trí các vít khi tháo (dùng giấy hoặc chụp ảnh)</li>
+<li>✅ Không để kim loại / vít tiếp xúc mainboard khi đang lắp</li>
+</ul>
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> hạng mục đã thực hiện, linh kiện liên quan và tình trạng sau khi lắp lại.</span>
+<span><strong>Chuyển bước khi:</strong> sửa/thay xong theo phạm vi đã thống nhất, máy đã được lắp lại đầy đủ.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 6: Lắp pin lại và test -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">6</div>
+<div class="step-body">
+<h3>Lắp pin lại &amp; kiểm thử toàn diện</h3>
+<p>Sau khi hoàn tất sửa chữa, lắp pin trở lại và kiểm thử toàn bộ chức năng — đặc biệt là các mục đã kiểm tra ở <strong>Bước 1</strong> — để đảm bảo không phát sinh lỗi mới trong quá trình sửa.</p>
+<ul class="step-checklist">
+<li>🔋 Cắm sạc, kiểm tra nhận sạc và % pin tăng bình thường</li>
+<li>🔊 Loa, 🎙️ Mic, 📷 Camera — kiểm tra lại như Bước 1</li>
+<li>⌨️ Keyboard &amp; Touchpad — gõ và thao tác thử</li>
+<li>📶 Wi-Fi, Bluetooth — kết nối thử</li>
+<li>🌡️ Nhiệt độ — chạy tải nhẹ 5–10 phút, kiểm tra CPU/GPU temp</li>
+<li>💾 Ổ cứng — chạy CrystalDiskInfo kiểm tra S.M.A.R.T</li>
+<li>🖥️ Màn hình — kiểm tra dead pixel, backlight bleeding</li>
+</ul>
+<div class="step-detail-box">
+<strong>📌 So sánh với kết quả Bước 1:</strong> Bất kỳ chức năng nào <em>hoạt động tốt ở Bước 1</em> mà <em>giờ không hoạt động</em> → phải tìm nguyên nhân và khắc phục trước khi bàn giao.
+          </div>
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> checklist pass/fail cho từng chức năng, ảnh/video nếu có điểm lạ.</span>
+<span><strong>Chuyển bước khi:</strong> lỗi ban đầu đã khắc phục, không phát sinh lỗi mới.</span>
+</div>
+</div>
+</li>
+<!-- BƯỚC 7: Bàn giao -->
+<li class="step-item">
+<div aria-hidden="true" class="step-num">7</div>
+<div class="step-body">
+<h3>Bàn giao &amp; bảo hành</h3>
+<p>Khách kiểm tra máy trực tiếp, nhận hướng dẫn sử dụng ngắn (nếu có thay đổi BIOS/driver/Windows), nhận thông tin bảo hành và kênh liên hệ khi tái phát.</p>
+<ul class="step-checklist">
+<li>📋 Giải thích ngắn gọn lỗi ban đầu và cách đã xử lý</li>
+<li>🛡️ Cung cấp thông tin bảo hành linh kiện (nếu có)</li>
+<li>📞 Để lại kênh liên hệ nếu lỗi tái phát</li>
+<li>⚠️ Lưu ý khách các điều cần theo dõi sau sửa</li>
+</ul>
+<div class="step-meta">
+<span><strong>Cần ghi:</strong> ngày bàn giao, hạng mục bảo hành, lưu ý theo dõi thêm, chữ ký/xác nhận của khách.</span>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</section>
+<!-- CÔNG CỤ -->
+<section aria-labelledby="cong-cu-title" class="simple-section alt-bg" id="cong-cu">
+<div class="container">
+<div class="section-title">
+<h2 id="cong-cu-title">Phần mềm chẩn đoán</h2>
+<p>Công cụ phổ biến để tự kiểm tra. Ưu tiên tải từ trang chính thức; mỗi công cụ đều có giới hạn riêng.</p>
+</div>
+<div aria-label="Bảng phần mềm chẩn đoán — cuộn ngang nếu cần" class="tools-table-wrap" tabindex="0">
+<table class="tools-table">
+<thead>
+<tr>
+<th scope="col">Phần mềm</th>
+<th scope="col">Công dụng</th>
+<th scope="col">Khi nào dùng</th>
+<th scope="col">Mức</th>
+<th scope="col">Nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CrystalDiskInfo</strong></td>
+<td>Đọc SMART ổ HDD/SSD, nhiệt độ ổ.
+              <span class="tool-limit">Không thay thế backup; SMART “Good” không đảm bảo ổ không hỏng đột ngột.</span>
+</td>
+<td>Máy chậm, đơ khi mở file, nghi bad sector</td>
+<td><span class="level-badge easy">Cơ bản</span></td>
+<td><a href="https://crystalmark.info/en/software/crystaldiskinfo/" rel="noopener noreferrer" target="_blank">crystalmark.info</a></td>
+</tr>
+<tr>
+<td><strong>HWMonitor</strong> / tương đương</td>
+<td>Theo dõi nhiệt độ CPU/GPU, điện áp, quạt.
+              <span class="tool-limit">Ngưỡng nhiệt “an toàn” phụ thuộc model — đối chiếu tài liệu hãng khi có.</span>
+</td>
+<td>Máy nóng, quạt ồn, tự tắt khi tải</td>
+<td><span class="level-badge easy">Cơ bản</span></td>
+<td><a href="https://www.cpuid.com/softwares/hwmonitor.html" rel="noopener noreferrer" target="_blank">cpuid.com</a></td>
+</tr>
+<tr>
+<td><strong>MemTest86</strong></td>
+<td>Kiểm tra RAM bằng USB boot.
+              <span class="tool-limit">Cần chạy đủ lâu; lỗi ngẫu nhiên có thể cần nhiều pass.</span>
+</td>
+<td>BSOD MEMORY_*, màn đen, treo ngẫu nhiên</td>
+<td><span class="level-badge medium">Trung bình</span></td>
+<td><a href="https://www.memtest86.com/" rel="noopener noreferrer" target="_blank">memtest86.com</a></td>
+</tr>
+<tr>
+<td><strong>Windows Memory Diagnostic</strong></td>
+<td>Công cụ có sẵn: <code>mdsched.exe</code>.
+              <span class="tool-limit">Nhẹ hơn MemTest86; không phát hiện hết lỗi RAM.</span>
+</td>
+<td>Kiểm tra RAM nhanh trên Windows</td>
+<td><span class="level-badge easy">Cơ bản</span></td>
+<td><a href="https://support.microsoft.com/windows" rel="noopener noreferrer" target="_blank">support.microsoft.com</a></td>
+</tr>
+<tr>
+<td><strong>Prime95</strong></td>
+<td>Stress CPU để lộ lỗi ổn định / quá nhiệt.
+              <span class="tool-limit">Chạy ngắn; theo dõi nhiệt. Không dùng khi nghi PSU yếu hoặc máy đang nóng bất thường.</span>
+</td>
+<td>Nghi CPU/mainboard không ổn định dưới tải</td>
+<td><span class="level-badge medium">Trung bình</span></td>
+<td><a href="https://www.mersenne.org/download/" rel="noopener noreferrer" target="_blank">mersenne.org</a></td>
+</tr>
+<tr>
+<td><strong>Malwarebytes</strong> (bản Free)</td>
+<td>Quét malware / adware bổ sung cho Windows Security.
+              <span class="tool-limit">Không thay antivirus đầy đủ; chú ý bản trả phí khi cài.</span>
+</td>
+<td>Máy chậm bất thường, popup, nghi phần mềm độc hại</td>
+<td><span class="level-badge easy">Cơ bản</span></td>
+<td><a href="https://www.malwarebytes.com/" rel="noopener noreferrer" target="_blank">malwarebytes.com</a></td>
+</tr>
+<tr>
+<td><strong>Macrium Reflect</strong> / công cụ clone tương đương</td>
+<td>Backup / clone ổ trước khi thay ổ hoặc cài lại hệ thống.
+              <span class="tool-limit">Kiểm tra bản quyền/phiên bản miễn phí còn hỗ trợ trước khi dùng.</span>
+</td>
+<td>Trước khi thay HDD→SSD, Reset, cài sạch</td>
+<td><span class="level-badge medium">Trung bình</span></td>
+<td><a href="https://www.macrium.com/reflectfree" rel="noopener noreferrer" target="_blank">macrium.com</a></td>
+</tr>
+<tr>
+<td><strong>Ventoy</strong></td>
+<td>USB boot đa ISO (WinPE, MemTest, cứu hộ).
+              <span class="tool-limit">Chỉ dùng ISO từ nguồn tin cậy; sai ISO có thể làm mất dữ liệu khi thao tác phân vùng.</span>
+</td>
+<td>Cứu hộ, cài Windows, chẩn đoán offline</td>
+<td><span class="level-badge hard">Nâng cao</span></td>
+<td><a href="https://www.ventoy.net/" rel="noopener noreferrer" target="_blank">ventoy.net</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="tools-disclaimer">Các hướng dẫn trên dùng để tham khảo và ghi nhận bước kiểm tra cơ bản. Kết quả công cụ không thay thế việc kiểm tra trực tiếp; cần bảo vệ dữ liệu và tuân thủ quy trình an toàn tại cơ sở thực tập.</p></section>
+<!-- FORUM -->
+<section aria-labelledby="forum-title" class="forum-section simple-section alt-bg" id="dien-dan">
+<div class="container">
+<div class="section-title">
+<h2 id="forum-title">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:8px;color:var(--accent)" viewbox="0 0 24 24" width="20"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Diễn Đàn Cộng Đồng
+<span id="forum-online-badge" class="forum-status-badge online">🟢 Online</span>
+</h2>
+<p>Đặt câu hỏi, chia sẻ kinh nghiệm sửa chữa. Không cần đăng nhập — tất cả mọi người đều có thể tham gia.</p>
+</div>
+
+<!-- Admin key login (ẩn, truy cập qua URL #admin-forum) -->
+<div aria-label="Đăng nhập Admin" class="admin-key-form" id="admin-key-form" role="dialog">
+<h4>🔐 Xác thực Admin</h4>
+<div class="admin-key-input-row">
+<input aria-label="Mã admin" autocomplete="off" class="admin-key-input" id="admin-key-input" placeholder="Nhập mã admin..." type="password"/>
+<button class="admin-key-submit" id="admin-key-submit" type="button">Xác nhận</button>
+</div>
+<div class="admin-key-error" id="admin-key-error" role="alert"></div>
+</div>
+
+<!-- Admin panel (chỉ hiện khi đã xác thực) -->
+<div aria-label="Quản trị diễn đàn" class="forum-admin-panel" id="forum-admin-panel">
+<h3>
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+Bảng quản trị — Duyệt bài
+</h3>
+<p>Danh sách bài đang chờ duyệt. Nhấn "Duyệt" để công bố hoặc "Từ chối" để ẩn.</p>
+<div class="admin-pending-list" id="admin-pending-list"></div>
+</div>
+
+<!-- Tabs loại bài -->
+<div aria-label="Loại bài viết" class="forum-tabs" role="tablist">
+<button aria-selected="true" class="forum-tab-btn active" data-tab="all" role="tab" type="button">🗂 Tất cả</button>
+<button aria-selected="false" class="forum-tab-btn" data-tab="question" role="tab" type="button">❓ Hỏi đáp</button>
+<button aria-selected="false" class="forum-tab-btn" data-tab="experience" role="tab" type="button">💡 Kinh nghiệm</button>
+</div>
+
+<!-- Bộ lọc hãng -->
+<div class="forum-filter-bar" role="group" aria-label="Lọc theo hãng">
+<span class="forum-filter-label">Hãng:</span>
+<button class="forum-brand-btn active" data-brand="all" aria-pressed="true" type="button">Tất cả</button>
+<button class="forum-brand-btn" data-brand="dell" aria-pressed="false" type="button">Dell</button>
+<button class="forum-brand-btn" data-brand="hp" aria-pressed="false" type="button">HP</button>
+<button class="forum-brand-btn" data-brand="asus" aria-pressed="false" type="button">ASUS</button>
+<button class="forum-brand-btn" data-brand="lenovo" aria-pressed="false" type="button">Lenovo</button>
+<button class="forum-brand-btn" data-brand="acer" aria-pressed="false" type="button">Acer</button>
+<button class="forum-brand-btn" data-brand="apple" aria-pressed="false" type="button">Apple</button>
+<button class="forum-brand-btn" data-brand="msi" aria-pressed="false" type="button">MSI</button>
+<button class="forum-brand-btn" data-brand="pc" aria-pressed="false" type="button">PC Desktop</button>
+</div>
+
+<!-- Layout: Form | Posts -->
+<div class="forum-layout">
+
+<!-- FORM ĐĂNG BÀI -->
+<aside>
+<div class="forum-form-card">
+<h3>
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+Đăng bài mới
+</h3>
+<form id="forum-post-form" novalidate="">
+<div class="forum-field">
+<label for="f-title">Tiêu đề <span aria-hidden="true" class="req">*</span></label>
+<input autocomplete="off" id="f-title" maxlength="200" name="f-title" placeholder="Ví dụ: Laptop Dell không lên nguồn sau khi đổ nước" required="" type="text"/>
+</div>
+<div class="forum-field">
+<label for="f-content">Nội dung <span aria-hidden="true" class="req">*</span></label>
+<textarea id="f-content" maxlength="3000" name="f-content" placeholder="Mô tả chi tiết triệu chứng, những gì đã thử, model máy... (tối thiểu 20 ký tự)" required=""></textarea>
+<span class="field-hint">Nội dung kiểm tra tự động trước khi gửi.</span>
+</div>
+<div class="forum-field-row">
+<div class="forum-field">
+<label for="f-type">Loại bài <span aria-hidden="true" class="req">*</span></label>
+<select id="f-type" name="f-type" required="">
+<option value="question">❓ Câu hỏi</option>
+<option value="experience">💡 Kinh nghiệm</option>
+</select>
+</div>
+<div class="forum-field">
+<label for="f-brand">Hãng liên quan</label>
+<select id="f-brand" name="f-brand">
+<option value="">— Không rõ —</option>
+<option value="dell">Dell</option>
+<option value="hp">HP</option>
+<option value="asus">ASUS</option>
+<option value="lenovo">Lenovo</option>
+<option value="acer">Acer</option>
+<option value="apple">Apple / MacBook</option>
+<option value="msi">MSI</option>
+<option value="pc">PC Desktop</option>
+<option value="other">Khác</option>
+</select>
+</div>
+</div>
+<div class="forum-field">
+<label for="f-author">Tên hiển thị</label>
+<input autocomplete="nickname" id="f-author" maxlength="60" name="f-author" placeholder="Ẩn danh" type="text"/>
+<span class="field-hint">Để trống sẽ hiển thị là "Ẩn danh".</span>
+</div>
+<div aria-live="polite" class="forum-ai-status" id="forum-ai-status">
+<div aria-hidden="true" class="ai-spinner"></div>
+<span>Đang kiểm tra nội dung…</span>
+</div>
+<button class="forum-submit-btn" id="forum-submit-btn" type="submit">
+<svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+Gửi bài
+</button>
+<div aria-live="polite" class="forum-msg" id="forum-form-msg" role="alert"></div>
+</form>
+</div>
+</aside>
+
+<!-- DANH SÁCH BÀI -->
+<div class="forum-posts-wrap">
+<!-- Thanh tìm kiếm diễn đàn -->
+<div class="forum-search-wrap">
+<svg class="forum-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+<input class="forum-search-input" id="forum-search" type="search" placeholder="Tìm bài viết trong diễn đàn..." autocomplete="off" aria-label="Tìm kiếm bài viết diễn đàn"/>
+<button class="forum-search-clear" id="forum-search-clear" type="button" aria-label="Xóa tìm kiếm" title="Xóa">×</button>
+</div>
+<div class="forum-posts-header">
+<span aria-live="polite" class="forum-posts-count" id="forum-posts-count"></span>
+<select aria-label="Sắp xếp bài viết" class="forum-sort-select" id="forum-sort">
+<option value="newest">🕐 Mới nhất</option>
+<option value="likes">❤ Nhiều thích nhất</option>
+<option value="comments">💬 Nhiều bình luận</option>
+</select>
+</div>
+<div aria-label="Danh sách bài diễn đàn" class="forum-posts-list" id="forum-posts-list" role="feed">
+<!-- Render bởi forum.js -->
+</div>
+</div>
+</div><!-- /.forum-layout -->
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-row">
+<div class="footer-left">
+<strong>Cẩm Nang Sửa Chữa Laptop &amp; PC</strong>
+<p>Tài liệu tham khảo kỹ thuật. Không thay thế chẩn đoán trên thiết bị thật khi có rủi ro cao (pin phồng, chập điện, mất dữ liệu).</p>
+</div>
+<nav aria-label="Liên kết chân trang" class="footer-right">
+<a href="#posts">Bài viết</a>
+<a href="#quy-trinh">Quy trình</a>
+<a href="#cong-cu">Công cụ</a>
+<a href="#dien-dan">Diễn đàn</a>
+</nav>
+</div>
+<div class="footer-bottom">Cẩm Nang Sửa Chữa — nội dung mang tính hướng dẫn; kiểm chứng trên model cụ thể trước khi can thiệp phần cứng.</div>
+</div>
+</footer>
+<button aria-label="Lên đầu trang" class="back-top" id="backTop" title="Lên đầu trang" type="button">↑</button>
+<script src="script.js"></script>
+<script src="forum.js"></script>
+</body>
+</html>

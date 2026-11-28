@@ -1,0 +1,26 @@
+# Windows
+Thumbs.db
+desktop.ini
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Archives (không upload file nén)
+*.rar
+*.zip
+*.7z
+*.tar.gz
+
+# IDE
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Temp
+*.tmp
+*.bak
+*~

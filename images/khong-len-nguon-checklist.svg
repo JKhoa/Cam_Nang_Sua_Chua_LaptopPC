@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-labelledby="title desc">
+<title id="title">Sơ đồ kiểm tra laptop không lên nguồn</title>
+<desc id="desc">Kiểm tra nguồn ngoài, ngắt thiết bị ngoại vi, ghi nhận dấu hiệu và chuyển kỹ thuật viên khi cần.</desc>
+<rect width="720" height="200" rx="12" fill="#f4f5f7"/>
+<text x="24" y="30" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1c1f26">Kiểm tra ban đầu khi laptop không lên nguồn</text>
+<g font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+<rect x="20" y="55" width="150" height="82" rx="8" fill="#ffffff" stroke="#c8ced6"/>
+<text x="95" y="80" fill="#1c1f26" font-weight="700">1. Nguồn ngoài</text><text x="95" y="101" fill="#5c6570">Ổ điện, sạc, jack</text><text x="95" y="117" fill="#5c6570">đúng thông số</text>
+<path d="M170 96 H193" stroke="#1d4f91" stroke-width="2"/><path d="M188 91 L194 96 L188 101" fill="none" stroke="#1d4f91" stroke-width="2"/>
+<rect x="196" y="55" width="150" height="82" rx="8" fill="#ffffff" stroke="#c8ced6"/>
+<text x="271" y="80" fill="#1c1f26" font-weight="700">2. Ngoại vi</text><text x="271" y="101" fill="#5c6570">Rút USB, dock</text><text x="271" y="117" fill="#5c6570">và phụ kiện</text>
+<path d="M346 96 H369" stroke="#1d4f91" stroke-width="2"/><path d="M364 91 L370 96 L364 101" fill="none" stroke="#1d4f91" stroke-width="2"/>
+<rect x="372" y="55" width="150" height="82" rx="8" fill="#ffffff" stroke="#c8ced6"/>
+<text x="447" y="80" fill="#1c1f26" font-weight="700">3. Quan sát</text><text x="447" y="101" fill="#5c6570">Đèn, quạt, tiếng</text><text x="447" y="117" fill="#5c6570">bíp, phản hồi</text>
+<path d="M522 96 H545" stroke="#1d4f91" stroke-width="2"/><path d="M540 91 L546 96 L540 101" fill="none" stroke="#1d4f91" stroke-width="2"/>
+<rect x="548" y="55" width="152" height="82" rx="8" fill="#e8f0fa" stroke="#1d4f91"/>
+<text x="624" y="80" fill="#1d4f91" font-weight="700">4. Ghi nhận</text><text x="624" y="101" fill="#1c1f26">Chuyển kiểm tra</text><text x="624" y="117" fill="#1c1f26">phần cứng khi cần</text>
+</g>
+<text x="24" y="170" font-family="Arial, sans-serif" font-size="11" fill="#5c6570">Không tự tháo máy nếu chưa được hướng dẫn hoặc chưa có dụng cụ phù hợp.</text>
+</svg>
