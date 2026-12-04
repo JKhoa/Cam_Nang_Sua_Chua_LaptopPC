@@ -131,10 +131,12 @@
 
   function setAdminSession() {
     sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+    window.dispatchEvent(new CustomEvent('camnang:admin-change', { detail: { isAdmin: true } }));
   }
 
   function clearAdminSession() {
     sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    window.dispatchEvent(new CustomEvent('camnang:admin-change', { detail: { isAdmin: false } }));
   }
 
   function getLoginAttemptState() {
@@ -982,6 +984,7 @@
     const flatCmts = getAllCommentsFlat();
     const pendingCmts = flatCmts.filter(x => x.comment.status === 'pending');
     const blockedLogs = getBlockedLogs();
+    const kbCount = window.CamNangKB?.getCount?.() || 0;
 
     const setBadge = (id, count) => {
       const el = $(id);
@@ -992,15 +995,17 @@
     setBadge('admin-rejected-count', rejected.length);
     setBadge('admin-comments-count', pendingCmts.length);
     setBadge('admin-blocked-count',  blockedLogs.length);
+    setBadge('admin-kb-count',       kbCount);
 
     const statsBar = $('admin-stats-bar');
     if (statsBar) {
       statsBar.innerHTML = `
-        <div class="admin-stat-chip"><span>Tổng bài:</span><strong>${allPosts.length}</strong></div>
+        <div class="admin-stat-chip"><span>Bài diễn đàn:</span><strong>${allPosts.length}</strong></div>
         <div class="admin-stat-chip warn"><span>Chờ duyệt:</span><strong>${pending.length}</strong></div>
         <div class="admin-stat-chip ok"><span>Đã duyệt:</span><strong>${approved.length}</strong></div>
         <div class="admin-stat-chip"><span>BL chờ duyệt:</span><strong>${pendingCmts.length}</strong></div>
         <div class="admin-stat-chip danger"><span>Đã chặn spam/xúc phạm:</span><strong>${blockedLogs.length}</strong></div>
+        <div class="admin-stat-chip"><span>Cẩm nang Admin tạo:</span><strong>${kbCount}</strong></div>
       `;
     }
 
@@ -1009,6 +1014,7 @@
     renderAdminList('admin-rejected-list', rejected, 'rejected');
     renderAdminCommentsTab(flatCmts);
     renderAdminModerationTools(blockedLogs);
+    window.CamNangKB?.renderAdminTab?.();
   }
 
   function renderAdminList(listId, posts, tabType) {
@@ -2027,6 +2033,9 @@
     renderPostsList();
     renderAdminPanel();
     checkAdminHash();
+    window.addEventListener('camnang:kb-change', () => {
+      if (isAdmin()) renderAdminPanel();
+    });
 
     if (navigator.onLine) {
       const ghPosts = await fetchGitHubPosts();

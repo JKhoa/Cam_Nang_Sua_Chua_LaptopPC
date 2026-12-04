@@ -3,7 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = { brand: 'all', problem: 'all', level: 'all', search: '' };
 
   const postsGrid = document.getElementById('postsGrid');
-  const allCards = Array.from(postsGrid.querySelectorAll('.post-card'));
+  let allCards = [];
+  let searchIndex = [];
   const resultsCount = document.getElementById('resultsCount');
   const emptyState = document.getElementById('emptyState');
   const searchInput = document.getElementById('searchInput');
@@ -13,6 +14,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchHints = document.getElementById('searchHints');
 
   const GROUP_LABELS = { brand: 'Hãng', problem: 'Vấn đề', level: 'Mức xử lý' };
+  const KB_STORAGE_KEY = 'kb_admin_posts_v1';
+  const ADMIN_SESSION_KEY = 'forum_admin_v4';
+  const KB_PROBLEM_LABELS = {
+    nguon: 'Nguồn',
+    manhinh: 'Màn hình',
+    hieunang: 'Hiệu năng',
+    nhiet: 'Quá nhiệt',
+    mang: 'Mạng / WiFi',
+    pin: 'Pin / Sạc',
+    ocung: 'Ổ cứng',
+    banphim: 'Bàn phím',
+    ram: 'RAM',
+    phanmem: 'Phần mềm',
+    'am-thanh': 'Âm thanh',
+    camera: 'Camera / USB',
+  };
+  const KB_LEVEL_LABELS = {
+    'tu-sua': '✔ Tự sửa được',
+    tho: '🔧 Cần thợ',
+  };
+
+  function isAdminSession() {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+  }
+
+  function loadKbPosts() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(KB_STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveKbPosts(list) {
+    localStorage.setItem(KB_STORAGE_KEY, JSON.stringify(list));
+  }
 
   /** Bỏ dấu tiếng Việt để tìm không phân biệt dấu */
   function stripDiacritics(str) {
@@ -38,24 +76,28 @@ document.addEventListener('DOMContentLoaded', () => {
     return false;
   }
 
-  // Chỉ mục tìm kiếm từ toàn bộ nội dung card (không dùng innerHTML với query)
-  const searchIndex = allCards.map((card) => {
-    const parts = [
-      card.dataset.keywords || '',
-      card.querySelector('.post-title')?.textContent || '',
-      card.querySelector('.post-excerpt')?.textContent || '',
-      card.querySelector('.post-category')?.textContent || '',
-      Array.from(card.querySelectorAll('.ptag')).map((el) => el.textContent).join(' '),
-      card.querySelector('.post-detail')?.textContent || ''
-    ];
-    return {
-      card,
-      brand: card.dataset.brand || '',
-      problem: card.dataset.problem || '',
-      level: card.dataset.level || '',
-      textNorm: normalizeQuery(parts.join(' '))
-    };
-  });
+  function buildSearchIndex() {
+    allCards = Array.from(postsGrid.querySelectorAll('.post-card'));
+    searchIndex = allCards.map((card) => {
+      const parts = [
+        card.dataset.keywords || '',
+        card.querySelector('.post-title')?.textContent || '',
+        card.querySelector('.post-excerpt')?.textContent || '',
+        card.querySelector('.post-category')?.textContent || '',
+        Array.from(card.querySelectorAll('.ptag')).map((el) => el.textContent).join(' '),
+        card.querySelector('.post-detail')?.textContent || ''
+      ];
+      return {
+        card,
+        brand: card.dataset.brand || '',
+        problem: card.dataset.problem || '',
+        level: card.dataset.level || '',
+        textNorm: normalizeQuery(parts.join(' '))
+      };
+    });
+  }
+
+  buildSearchIndex();
 
   function hasActiveFilters() {
     return state.brand !== 'all' || state.problem !== 'all' || state.level !== 'all' || !!state.search;
@@ -237,13 +279,14 @@ document.addEventListener('DOMContentLoaded', () => {
     searchHints.appendChild(btn);
   });
 
-  // Expand / collapse posts
-  document.querySelectorAll('.post-toggle').forEach((btn) => {
+  // Expand / collapse posts (hỗ trợ cả bài viết tạo động bởi Admin)
+  function bindToggleButton(btn) {
+    if (!btn || btn.dataset.bound === '1') return;
     const targetId = btn.dataset.target;
     const detail = document.getElementById(targetId);
     if (!detail) return;
 
-    // Đồng bộ trạng thái ban đầu
+    btn.dataset.bound = '1';
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', targetId);
     detail.hidden = true;
@@ -258,7 +301,488 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.textContent = nextOpen ? 'Thu gọn ↑' : 'Xem chi tiết ↓';
       btn.closest('.post-card')?.classList.toggle('is-open', nextOpen);
     });
+  }
+
+  document.querySelectorAll('.post-toggle').forEach(bindToggleButton);
+
+  /* ── ADMIN QUẢN LÝ BÀI VIẾT CẨM NANG (ĐỒNG BỘ VỚI BỘ LỌC & ADMIN PANEL) ── */
+  const kbToolbar = document.getElementById('kb-admin-toolbar');
+  const kbCreateBtn = document.getElementById('kbCreateBtn');
+  const kbModal = document.getElementById('kbPostModal');
+  const kbModalBackdrop = document.getElementById('kbPostModalBackdrop');
+  const kbModalClose = document.getElementById('kbPostModalClose');
+  const kbCancelBtn = document.getElementById('kbCancelBtn');
+  const kbForm = document.getElementById('kbPostForm');
+  const kbFormError = document.getElementById('kbFormError');
+  let lastKbFocus = null;
+
+  function escapeKbHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function articleToStaticHtml(post) {
+    const primaryLevel = post.level.includes('tho') && !post.level.startsWith('tu-sua') ? 'tho' : 'tu-sua';
+    const levelLabel = KB_LEVEL_LABELS[primaryLevel] || KB_LEVEL_LABELS['tu-sua'];
+    const catLabel = KB_PROBLEM_LABELS[post.problem] || post.problem;
+    const detailId = `detail-${post.id}`;
+    const tagsHtml = (post.tags || []).map((t) => `<span class="ptag">${escapeKbHtml(t)}</span>`).join('');
+    const signsHtml = (post.signs || []).length
+      ? `<div class="detail-block"><h4>Dấu hiệu nhận biết</h4><ul>${post.signs.map((s) => `<li>${escapeKbHtml(s)}</li>`).join('')}</ul></div>`
+      : '';
+    const stepsHtml = (post.steps || []).length
+      ? `<div class="detail-block"><h4>Kiểm tra &amp; xử lý từng bước</h4><ol>${post.steps.map((s) => `<li>${escapeKbHtml(s)}</li>`).join('')}</ol></div>`
+      : '';
+    const noteHtml = post.note
+      ? `<div class="detail-note${post.noteDanger ? ' danger' : ''}">${escapeKbHtml(post.note)}</div>`
+      : '';
+
+    return `<article class="post-card" data-brand="${escapeKbHtml(post.brands.join(' '))}" data-keywords="${escapeKbHtml(post.keywords || '')}" data-level="${escapeKbHtml(post.level)}" data-problem="${escapeKbHtml(post.problem)}">
+<div class="post-meta">
+<span class="post-category ${escapeKbHtml(post.problem)}">${escapeKbHtml(catLabel)}</span>
+<span class="post-level ${primaryLevel}">${levelLabel}</span>
+</div>
+<h2 class="post-title">${escapeKbHtml(post.title)}</h2>
+<p class="post-excerpt">${escapeKbHtml(post.excerpt)}</p>
+<div class="post-tags">${tagsHtml}</div>
+<button aria-controls="${escapeKbHtml(detailId)}" aria-expanded="false" class="post-toggle" data-target="${escapeKbHtml(detailId)}" type="button">Xem chi tiết ↓</button>
+<div aria-label="Chi tiết: ${escapeKbHtml(post.title)}" class="post-detail" hidden="" id="${escapeKbHtml(detailId)}" role="region">${signsHtml}${stepsHtml}${noteHtml}</div>
+</article>`;
+  }
+
+  async function copyKbHtml(post) {
+    const htmlStr = articleToStaticHtml(post);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(htmlStr);
+        window.alert('✔ Đã sao chép mã HTML <article> của bài viết vào clipboard!');
+        return;
+      }
+    } catch { /* fallback below */ }
+    window.prompt('Sao chép mã HTML <article> dưới đây:', htmlStr);
+  }
+
+  function buildKbCardElement(post) {
+    const article = document.createElement('article');
+    article.className = 'post-card kb-custom-post';
+    article.dataset.kbId = post.id;
+    article.dataset.brand = (post.brands || ['all']).join(' ');
+    article.dataset.keywords = post.keywords || '';
+    article.dataset.level = post.level || 'tu-sua';
+    article.dataset.problem = post.problem || 'phanmem';
+
+    const primaryLevel = post.level.includes('tho') && !post.level.startsWith('tu-sua') ? 'tho' : 'tu-sua';
+    const meta = document.createElement('div');
+    meta.className = 'post-meta';
+
+    const catSpan = document.createElement('span');
+    catSpan.className = `post-category ${post.problem}`;
+    catSpan.textContent = KB_PROBLEM_LABELS[post.problem] || post.problem;
+    meta.appendChild(catSpan);
+
+    const adminTag = document.createElement('span');
+    adminTag.className = 'kb-custom-badge';
+    adminTag.textContent = 'Admin tạo';
+    meta.appendChild(adminTag);
+
+    const lvlSpan = document.createElement('span');
+    lvlSpan.className = `post-level ${primaryLevel}`;
+    lvlSpan.textContent = KB_LEVEL_LABELS[primaryLevel] || KB_LEVEL_LABELS['tu-sua'];
+    meta.appendChild(lvlSpan);
+
+    const titleEl = document.createElement('h2');
+    titleEl.className = 'post-title';
+    titleEl.textContent = post.title;
+
+    const excerptEl = document.createElement('p');
+    excerptEl.className = 'post-excerpt';
+    excerptEl.textContent = post.excerpt;
+
+    const tagsEl = document.createElement('div');
+    tagsEl.className = 'post-tags';
+    (post.tags || []).forEach((tagText) => {
+      const s = document.createElement('span');
+      s.className = 'ptag';
+      s.textContent = tagText;
+      tagsEl.appendChild(s);
+    });
+
+    const adminBar = document.createElement('div');
+    adminBar.className = 'kb-card-actions';
+    adminBar.hidden = !isAdminSession();
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'kb-card-btn edit';
+    editBtn.textContent = '✏ Sửa';
+    editBtn.addEventListener('click', () => openKbModal(post));
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'kb-card-btn copy';
+    copyBtn.textContent = '📋 Copy HTML';
+    copyBtn.addEventListener('click', () => copyKbHtml(post));
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'kb-card-btn delete';
+    delBtn.textContent = '🗑 Xóa';
+    delBtn.addEventListener('click', () => deleteKbPost(post.id));
+
+    adminBar.appendChild(editBtn);
+    adminBar.appendChild(copyBtn);
+    adminBar.appendChild(delBtn);
+
+    const detailId = `detail-${post.id}`;
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'post-toggle';
+    toggleBtn.dataset.target = detailId;
+    toggleBtn.textContent = 'Xem chi tiết ↓';
+
+    const detailDiv = document.createElement('div');
+    detailDiv.className = 'post-detail';
+    detailDiv.id = detailId;
+    detailDiv.setAttribute('role', 'region');
+    detailDiv.setAttribute('aria-label', `Chi tiết: ${post.title}`);
+
+    if (post.signs && post.signs.length) {
+      const b1 = document.createElement('div');
+      b1.className = 'detail-block';
+      const h4 = document.createElement('h4');
+      h4.textContent = 'Dấu hiệu nhận biết';
+      const ul = document.createElement('ul');
+      post.signs.forEach((s) => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        ul.appendChild(li);
+      });
+      b1.appendChild(h4);
+      b1.appendChild(ul);
+      detailDiv.appendChild(b1);
+    }
+
+    if (post.steps && post.steps.length) {
+      const b2 = document.createElement('div');
+      b2.className = 'detail-block';
+      const h4 = document.createElement('h4');
+      h4.textContent = 'Kiểm tra & xử lý từng bước';
+      const ol = document.createElement('ol');
+      post.steps.forEach((s) => {
+        const li = document.createElement('li');
+        li.textContent = s;
+        ol.appendChild(li);
+      });
+      b2.appendChild(h4);
+      b2.appendChild(ol);
+      detailDiv.appendChild(b2);
+    }
+
+    if (post.note) {
+      const noteDiv = document.createElement('div');
+      noteDiv.className = `detail-note${post.noteDanger ? ' danger' : ''}`;
+      noteDiv.textContent = post.note;
+      detailDiv.appendChild(noteDiv);
+    }
+
+    article.appendChild(meta);
+    article.appendChild(titleEl);
+    article.appendChild(excerptEl);
+    if (tagsEl.childElementCount) article.appendChild(tagsEl);
+    article.appendChild(adminBar);
+    article.appendChild(toggleBtn);
+    article.appendChild(detailDiv);
+
+    return article;
+  }
+
+  function renderCustomKbCards() {
+    postsGrid.querySelectorAll('.kb-custom-post').forEach((el) => el.remove());
+    const customPosts = loadKbPosts();
+    for (let i = customPosts.length - 1; i >= 0; i -= 1) {
+      const card = buildKbCardElement(customPosts[i]);
+      postsGrid.prepend(card);
+    }
+    postsGrid.querySelectorAll('.kb-custom-post .post-toggle').forEach(bindToggleButton);
+    buildSearchIndex();
+    applyFilters();
+  }
+
+  function syncKbAdminUi() {
+    const admin = isAdminSession();
+    if (kbToolbar) kbToolbar.hidden = !admin;
+    postsGrid.querySelectorAll('.kb-card-actions').forEach((el) => {
+      el.hidden = !admin;
+    });
+    if (!admin && kbModal && !kbModal.hidden) {
+      closeKbModal();
+    }
+    renderKbAdminPanelTab();
+  }
+
+  function openKbModal(post = null) {
+    if (!isAdminSession() || !kbModal || !kbModalBackdrop || !kbForm) return;
+    lastKbFocus = document.activeElement;
+    kbForm.reset();
+    if (kbFormError) kbFormError.hidden = true;
+
+    const modalTitle = document.getElementById('kbModalTitle');
+    document.getElementById('kbPostId').value = post ? post.id : '';
+    if (modalTitle) {
+      modalTitle.textContent = post ? '✏ Chỉnh sửa bài viết Cẩm Nang' : '📚 Tạo bài viết Cẩm Nang mới';
+    }
+
+    const brandInputs = Array.from(document.querySelectorAll('#kbBrandChecks input[type="checkbox"]'));
+    if (post) {
+      document.getElementById('kbTitle').value = post.title || '';
+      document.getElementById('kbProblem').value = post.problem || 'nguon';
+      document.getElementById('kbLevel').value = post.level || 'tu-sua';
+      document.getElementById('kbExcerpt').value = post.excerpt || '';
+      document.getElementById('kbTags').value = (post.tags || []).join(', ');
+      document.getElementById('kbKeywords').value = post.keywords || '';
+      document.getElementById('kbSigns').value = (post.signs || []).join('\n');
+      document.getElementById('kbSteps').value = (post.steps || []).join('\n');
+      document.getElementById('kbNote').value = post.note || '';
+      document.getElementById('kbNoteDanger').checked = Boolean(post.noteDanger);
+      const setB = new Set(post.brands || ['all']);
+      brandInputs.forEach((inp) => { inp.checked = setB.has(inp.value); });
+    } else {
+      brandInputs.forEach((inp) => {
+        inp.checked = ['all', 'dell', 'hp', 'asus', 'lenovo', 'acer'].includes(inp.value);
+      });
+    }
+
+    kbModal.hidden = false;
+    kbModalBackdrop.hidden = false;
+    kbModal.setAttribute('aria-hidden', 'false');
+    kbModalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => document.getElementById('kbTitle')?.focus(), 40);
+  }
+
+  function closeKbModal() {
+    if (!kbModal || !kbModalBackdrop) return;
+    kbModal.hidden = true;
+    kbModalBackdrop.hidden = true;
+    kbModal.setAttribute('aria-hidden', 'true');
+    kbModalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastKbFocus && typeof lastKbFocus.focus === 'function') lastKbFocus.focus();
+  }
+
+  function deleteKbPost(id) {
+    if (!isAdminSession()) return;
+    if (!window.confirm('Bạn có chắc muốn xóa bài viết Cẩm Nang này không?')) return;
+    const next = loadKbPosts().filter((p) => p.id !== id);
+    saveKbPosts(next);
+    renderCustomKbCards();
+    renderKbAdminPanelTab();
+    window.dispatchEvent(new CustomEvent('camnang:kb-change'));
+  }
+
+  function renderKbAdminPanelTab() {
+    const container = document.getElementById('admin-kb-tools');
+    const badge = document.getElementById('admin-kb-count');
+    const posts = loadKbPosts();
+    if (badge) badge.textContent = posts.length > 0 ? String(posts.length) : '';
+    if (!container) return;
+
+    container.textContent = '';
+    if (!isAdminSession()) return;
+
+    const topBar = document.createElement('div');
+    topBar.className = 'admin-kb-topbar';
+
+    const info = document.createElement('p');
+    info.className = 'admin-kb-desc';
+    info.textContent = 'Tạo và quản lý bài viết kỹ thuật trong mục Cẩm Nang (#posts). Bài viết mới tự động đồng bộ vào lưới bài viết, bộ lọc Hãng/Vấn đề/Mức xử lý và thanh tìm kiếm.';
+
+    const btnGroup = document.createElement('div');
+    btnGroup.className = 'admin-actions';
+
+    const createBtn = document.createElement('button');
+    createBtn.type = 'button';
+    createBtn.className = 'admin-approve-btn';
+    createBtn.textContent = '+ Tạo bài viết Cẩm Nang';
+    createBtn.addEventListener('click', () => openKbModal(null));
+
+    const jumpBtn = document.createElement('button');
+    jumpBtn.type = 'button';
+    jumpBtn.className = 'admin-restore-btn';
+    jumpBtn.textContent = '↑ Xem mục Bài viết';
+    jumpBtn.addEventListener('click', () => {
+      document.getElementById('posts')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    btnGroup.appendChild(createBtn);
+    btnGroup.appendChild(jumpBtn);
+    topBar.appendChild(info);
+    topBar.appendChild(btnGroup);
+    container.appendChild(topBar);
+
+    const listWrap = document.createElement('div');
+    listWrap.className = 'admin-pending-list';
+
+    if (!posts.length) {
+      const empty = document.createElement('p');
+      empty.className = 'admin-empty-msg';
+      empty.textContent = 'Chưa có bài viết Cẩm Nang nào do Admin tạo thêm (đang có 23 bài viết gốc trong hệ thống).';
+      listWrap.appendChild(empty);
+    } else {
+      posts.forEach((p) => {
+        const item = document.createElement('div');
+        item.className = 'admin-item';
+
+        const title = document.createElement('div');
+        title.className = 'admin-item-title';
+        title.textContent = p.title;
+
+        const meta = document.createElement('div');
+        meta.className = 'admin-item-meta';
+        meta.textContent = `${KB_PROBLEM_LABELS[p.problem] || p.problem} · ${p.level} · ${(p.brands || []).join(', ')}`;
+
+        const excerpt = document.createElement('div');
+        excerpt.className = 'admin-item-content';
+        excerpt.textContent = p.excerpt;
+
+        const acts = document.createElement('div');
+        acts.className = 'admin-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'admin-restore-btn';
+        viewBtn.textContent = '👁 Xem bài';
+        viewBtn.addEventListener('click', () => {
+          const el = postsGrid.querySelector(`[data-kb-id="${p.id}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'admin-approve-btn';
+        editBtn.textContent = '✏ Sửa';
+        editBtn.addEventListener('click', () => openKbModal(p));
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'admin-revoke-btn';
+        copyBtn.textContent = '📋 Copy HTML';
+        copyBtn.addEventListener('click', () => copyKbHtml(p));
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'admin-delete-btn';
+        delBtn.textContent = '🗑 Xóa';
+        delBtn.addEventListener('click', () => deleteKbPost(p.id));
+
+        acts.appendChild(viewBtn);
+        acts.appendChild(editBtn);
+        acts.appendChild(copyBtn);
+        acts.appendChild(delBtn);
+
+        item.appendChild(title);
+        item.appendChild(meta);
+        item.appendChild(excerpt);
+        item.appendChild(acts);
+        listWrap.appendChild(item);
+      });
+    }
+
+    container.appendChild(listWrap);
+  }
+
+  kbCreateBtn?.addEventListener('click', () => openKbModal(null));
+  kbModalClose?.addEventListener('click', closeKbModal);
+  kbCancelBtn?.addEventListener('click', closeKbModal);
+  kbModalBackdrop?.addEventListener('click', closeKbModal);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && kbModal && !kbModal.hidden) {
+      e.preventDefault();
+      closeKbModal();
+    }
   });
+
+  kbForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!isAdminSession()) return;
+    if (kbFormError) kbFormError.hidden = true;
+
+    const editId = document.getElementById('kbPostId')?.value.trim() || '';
+    const title = document.getElementById('kbTitle')?.value.trim() || '';
+    const problem = document.getElementById('kbProblem')?.value || 'nguon';
+    const level = document.getElementById('kbLevel')?.value || 'tu-sua';
+    const excerpt = document.getElementById('kbExcerpt')?.value.trim() || '';
+    const tagsRaw = document.getElementById('kbTags')?.value || '';
+    const keywords = document.getElementById('kbKeywords')?.value.trim() || '';
+    const signsRaw = document.getElementById('kbSigns')?.value || '';
+    const stepsRaw = document.getElementById('kbSteps')?.value || '';
+    const note = document.getElementById('kbNote')?.value.trim() || '';
+    const noteDanger = Boolean(document.getElementById('kbNoteDanger')?.checked);
+    const brands = Array.from(document.querySelectorAll('#kbBrandChecks input:checked')).map((i) => i.value);
+
+    const showErr = (msg) => {
+      if (kbFormError) {
+        kbFormError.textContent = msg;
+        kbFormError.hidden = false;
+      }
+    };
+
+    if (title.length < 6) return showErr('Tiêu đề bài viết cần ít nhất 6 ký tự.');
+    if (!brands.length) return showErr('Vui lòng chọn ít nhất 1 hãng áp dụng.');
+    if (excerpt.length < 12) return showErr('Mô tả ngắn cần ít nhất 12 ký tự.');
+
+    const steps = stepsRaw.split('\n').map((s) => s.trim()).filter(Boolean);
+    if (!steps.length) return showErr('Vui lòng nhập ít nhất 1 bước kiểm tra / xử lý.');
+
+    const signs = signsRaw.split('\n').map((s) => s.trim()).filter(Boolean);
+    const tags = tagsRaw.split(',').map((s) => s.trim()).filter(Boolean);
+
+    const existingList = loadKbPosts();
+    const nextPost = {
+      id: editId || `kb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title,
+      problem,
+      level,
+      brands,
+      excerpt,
+      tags: tags.length ? tags : ['Admin', KB_PROBLEM_LABELS[problem] || 'Kỹ thuật'],
+      keywords,
+      signs,
+      steps,
+      note,
+      noteDanger,
+      updatedAt: Date.now(),
+    };
+
+    const idx = existingList.findIndex((p) => p.id === nextPost.id);
+    if (idx >= 0) existingList[idx] = nextPost;
+    else existingList.unshift(nextPost);
+
+    saveKbPosts(existingList);
+    renderCustomKbCards();
+    closeKbModal();
+    renderKbAdminPanelTab();
+    window.dispatchEvent(new CustomEvent('camnang:kb-change'));
+
+    const createdCard = postsGrid.querySelector(`[data-kb-id="${nextPost.id}"]`);
+    if (createdCard && !createdCard.classList.contains('hidden')) {
+      createdCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  window.addEventListener('camnang:admin-change', syncKbAdminUi);
+  window.CamNangKB = {
+    getCount: () => loadKbPosts().length,
+    renderAdminTab: renderKbAdminPanelTab,
+    openCreateModal: () => openKbModal(null),
+  };
+
+  renderCustomKbCards();
+  syncKbAdminUi();
 
   // Ảnh thiếu / tải được → cập nhật figure
   document.querySelectorAll('.detail-figure img').forEach((img) => {

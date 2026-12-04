@@ -112,6 +112,15 @@
 </div>
 </div>
 <div aria-live="polite" class="active-filters" id="activeFilters"></div>
+<div class="kb-admin-toolbar" hidden="" id="kb-admin-toolbar">
+<div class="kb-admin-toolbar-info">
+<span class="kb-admin-pill">🛡 Chế độ Admin</span>
+<span>Quản lý bài viết Cẩm Nang (đồng bộ trực tiếp với bộ lọc &amp; tìm kiếm)</span>
+</div>
+<div class="kb-admin-toolbar-actions">
+<button class="kb-create-btn" id="kbCreateBtn" type="button">+ Tạo bài viết mới</button>
+</div>
+</div>
 <div class="results-bar">
 <span aria-live="polite" id="resultsCount" role="status">Đang hiển thị bài viết</span>
 <button class="clear-filters" disabled="" id="clearFilters" type="button">Xóa bộ lọc</button>
@@ -845,6 +854,9 @@ Bảng Điều Khiển Admin
 <button aria-selected="false" class="admin-tab-btn" data-atab="moderation" role="tab" type="button">
 🛡 Chống Spam &amp; Lọc từ <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-blocked-count"></span>
 </button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="kb" role="tab" type="button">
+📚 Bài viết cẩm nang <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-kb-count"></span>
+</button>
 </div>
 <div class="admin-tab-content" id="admin-tab-pending" role="tabpanel">
 <div class="admin-pending-list" id="admin-pending-list"></div>
@@ -860,6 +872,9 @@ Bảng Điều Khiển Admin
 </div>
 <div class="admin-tab-content" hidden="" id="admin-tab-moderation" role="tabpanel">
 <div class="admin-moderation-tools" id="admin-moderation-tools"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-kb" role="tabpanel">
+<div class="admin-kb-tools" id="admin-kb-tools"></div>
 </div>
 </div>
 
@@ -1036,6 +1051,95 @@ Gửi bài kiểm duyệt
 <span class="admin-login-btn-text">Đăng nhập</span>
 </button>
 <p class="admin-login-hint">Khu vực dành riêng cho Admin duyệt bài, kiểm soát bình luận và cấu hình lọc spam.</p>
+</form>
+</div>
+</div>
+
+<!-- ADMIN KB ARTICLE MODAL -->
+<div aria-hidden="true" class="admin-modal-backdrop" hidden="" id="kbPostModalBackdrop"></div>
+<div aria-hidden="true" aria-labelledby="kbModalTitle" aria-modal="true" class="admin-modal kb-modal" hidden="" id="kbPostModal" role="dialog">
+<div class="admin-modal-header">
+<h2 id="kbModalTitle">📚 Tạo bài viết Cẩm Nang mới</h2>
+<button aria-label="Đóng trình soạn bài viết" class="admin-modal-close" id="kbPostModalClose" type="button">✕</button>
+</div>
+<div class="admin-modal-body kb-modal-body">
+<form id="kbPostForm" novalidate="">
+<input id="kbPostId" type="hidden" value=""/>
+<div class="kb-form-grid">
+<div class="admin-login-field kb-col-full">
+<label for="kbTitle">Tiêu đề bài viết <span aria-hidden="true" class="req">*</span></label>
+<input id="kbTitle" maxlength="180" placeholder="Ví dụ: Laptop không nhận sạc Type-C — kiểm tra cổng và nguồn PD" required="" type="text"/>
+</div>
+<div class="admin-login-field">
+<label for="kbProblem">Chuyên mục / Vấn đề <span aria-hidden="true" class="req">*</span></label>
+<select id="kbProblem" required="">
+<option value="nguon">Nguồn</option>
+<option value="manhinh">Màn hình</option>
+<option value="hieunang">Hiệu năng</option>
+<option value="nhiet">Quá nhiệt</option>
+<option value="mang">Mạng / Wi-Fi</option>
+<option value="pin">Pin / Sạc</option>
+<option value="ocung">Ổ cứng</option>
+<option value="banphim">Bàn phím</option>
+<option value="ram">RAM</option>
+<option value="phanmem">Phần mềm / Windows</option>
+<option value="am-thanh">Âm thanh</option>
+<option value="camera">Camera / USB</option>
+</select>
+</div>
+<div class="admin-login-field">
+<label for="kbLevel">Mức độ xử lý <span aria-hidden="true" class="req">*</span></label>
+<select id="kbLevel" required="">
+<option value="tu-sua">✔ Tự sửa được</option>
+<option value="tho">🔧 Cần thợ</option>
+<option value="tu-sua tho">✔ Tự sửa được + 🔧 Cần thợ</option>
+</select>
+</div>
+<div class="admin-login-field kb-col-full">
+<span class="kb-field-label">Hãng áp dụng <span aria-hidden="true" class="req">*</span></span>
+<div class="kb-brand-checks" id="kbBrandChecks">
+<label><input checked="" type="checkbox" value="all"/> Tất cả hãng</label>
+<label><input checked="" type="checkbox" value="dell"/> Dell</label>
+<label><input checked="" type="checkbox" value="hp"/> HP</label>
+<label><input checked="" type="checkbox" value="asus"/> ASUS</label>
+<label><input checked="" type="checkbox" value="lenovo"/> Lenovo</label>
+<label><input checked="" type="checkbox" value="acer"/> Acer</label>
+<label><input type="checkbox" value="apple"/> Apple / MacBook</label>
+<label><input checked="" type="checkbox" value="msi"/> MSI</label>
+<label><input type="checkbox" value="pc"/> PC Desktop</label>
+</div>
+</div>
+<div class="admin-login-field kb-col-full">
+<label for="kbExcerpt">Tóm tắt ngắn (Excerpt) <span aria-hidden="true" class="req">*</span></label>
+<textarea id="kbExcerpt" maxlength="400" placeholder="Mô tả ngắn gọn triệu chứng và phạm vi bài viết..." required="" rows="2"></textarea>
+</div>
+<div class="admin-login-field">
+<label for="kbTags">Thẻ hiển thị (cách nhau dấu phẩy)</label>
+<input id="kbTags" placeholder="Dell, ASUS, Windows 11, USB-C" type="text"/>
+</div>
+<div class="admin-login-field">
+<label for="kbKeywords">Từ khóa tìm kiếm</label>
+<input id="kbKeywords" placeholder="không sạc type-c pd nguồn đèn báo" type="text"/>
+</div>
+<div class="admin-login-field kb-col-full">
+<label for="kbSigns">Dấu hiệu nhận biết (mỗi dòng 1 ý)</label>
+<textarea id="kbSigns" placeholder="Cắm sạc Type-C không lên đèn báo&#10;Máy chỉ nhận sạc cổng tròn, không nhận PD" rows="3"></textarea>
+</div>
+<div class="admin-login-field kb-col-full">
+<label for="kbSteps">Các bước kiểm tra / xử lý (mỗi dòng 1 bước) <span aria-hidden="true" class="req">*</span></label>
+<textarea id="kbSteps" placeholder="Kiểm tra công suất củ sạc PD có đạt chuẩn máy yêu cầu&#10;Thử cáp USB-C khác hỗ trợ truyền nguồn&#10;Cập nhật BIOS/chipset hoặc chuyển kỹ thuật viên kiểm tra IC sạc" required="" rows="4"></textarea>
+</div>
+<div class="admin-login-field kb-col-full">
+<label for="kbNote">Lưu ý an toàn (tùy chọn)</label>
+<input id="kbNote" maxlength="400" placeholder="Ví dụ: Không dùng củ sạc công suất thấp hoặc cáp kém chất lượng để thử kéo dài." type="text"/>
+<label class="kb-danger-check"><input id="kbNoteDanger" type="checkbox"/> Đánh dấu lưu ý mức cảnh báo đỏ (nguy hiểm cao)</label>
+</div>
+</div>
+<div aria-live="polite" class="admin-login-error" hidden="" id="kbFormError" role="alert"></div>
+<div class="kb-modal-actions">
+<button class="admin-revoke-btn" id="kbCancelBtn" type="button">Hủy</button>
+<button class="admin-approve-btn" id="kbSaveBtn" type="submit">💾 Lưu &amp; Đăng bài viết</button>
+</div>
 </form>
 </div>
 </div>
