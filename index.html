@@ -27,6 +27,12 @@
 <a href="#cong-cu">Công cụ</a>
 <a href="#dien-dan">Diễn đàn</a>
 </nav>
+<div class="header-admin-wrap" id="header-admin-wrap">
+<button aria-haspopup="dialog" class="header-admin-btn" id="headerAdminBtn" type="button">
+<svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<span>Admin</span>
+</button>
+</div>
 <button aria-controls="navDrawer" aria-expanded="false" aria-label="Mở menu" class="hamburger" id="hamburger" type="button">
 <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
 </button>
@@ -807,27 +813,54 @@
 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:8px;color:var(--accent)" viewbox="0 0 24 24" width="20"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Diễn Đàn Cộng Đồng
 <span id="forum-online-badge" class="forum-status-badge online">🟢 Online</span>
 </h2>
-<p>Đặt câu hỏi, chia sẻ kinh nghiệm sửa chữa. Không cần đăng nhập — tất cả mọi người đều có thể tham gia.</p>
+<p>Đặt câu hỏi, chia sẻ kinh nghiệm sửa chữa. Nội dung được lọc spam, ngôn từ xúc phạm và Admin duyệt trước khi hiển thị công khai.</p>
 </div>
 
-<!-- Admin key login (ẩn, truy cập qua URL #admin-forum) -->
-<div aria-label="Đăng nhập Admin" class="admin-key-form" id="admin-key-form" role="dialog">
-<h4>🔐 Xác thực Admin</h4>
-<div class="admin-key-input-row">
-<input aria-label="Mã admin" autocomplete="off" class="admin-key-input" id="admin-key-input" placeholder="Nhập mã admin..." type="password"/>
-<button class="admin-key-submit" id="admin-key-submit" type="button">Xác nhận</button>
-</div>
-<div class="admin-key-error" id="admin-key-error" role="alert"></div>
-</div>
-
-<!-- Admin panel (chỉ hiện khi đã xác thực) -->
-<div aria-label="Quản trị diễn đàn" class="forum-admin-panel" id="forum-admin-panel">
+<!-- Admin panel (chỉ hiện khi đã đăng nhập Admin) -->
+<div aria-label="Quản trị diễn đàn" class="forum-admin-panel" hidden="" id="forum-admin-panel">
+<div class="admin-panel-header">
+<div class="admin-panel-title-wrap">
 <h3>
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-Bảng quản trị — Duyệt bài
+<svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="17"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+Bảng Điều Khiển Admin
 </h3>
-<p>Danh sách bài đang chờ duyệt. Nhấn "Duyệt" để công bố hoặc "Từ chối" để ẩn.</p>
+<p class="admin-panel-sub">Kiểm soát nội dung, cấu hình chống spam &amp; phê duyệt cuối cùng trước khi công khai.</p>
+</div>
+<button class="admin-panel-logout-btn" id="adminPanelLogoutBtn" type="button">Đăng xuất Admin</button>
+</div>
+<div class="admin-stats-bar" id="admin-stats-bar"></div>
+<div aria-label="Tab quản trị" class="admin-panel-tabs" role="tablist">
+<button aria-selected="true" class="admin-tab-btn active" data-atab="pending" role="tab" type="button">
+⏳ Chờ duyệt <span class="admin-tab-badge" id="admin-pending-count"></span>
+</button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="approved" role="tab" type="button">
+✔ Đã duyệt <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-approved-count"></span>
+</button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="rejected" role="tab" type="button">
+✗ Từ chối <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-rejected-count"></span>
+</button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="comments" role="tab" type="button">
+💬 Bình luận <span class="admin-tab-badge" id="admin-comments-count"></span>
+</button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="moderation" role="tab" type="button">
+🛡 Chống Spam &amp; Lọc từ <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-blocked-count"></span>
+</button>
+</div>
+<div class="admin-tab-content" id="admin-tab-pending" role="tabpanel">
 <div class="admin-pending-list" id="admin-pending-list"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-approved" role="tabpanel">
+<div class="admin-approved-list" id="admin-approved-list"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-rejected" role="tabpanel">
+<div class="admin-rejected-list" id="admin-rejected-list"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-comments" role="tabpanel">
+<div class="admin-comments-list" id="admin-comments-list"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-moderation" role="tabpanel">
+<div class="admin-moderation-tools" id="admin-moderation-tools"></div>
+</div>
 </div>
 
 <!-- Tabs loại bài -->
@@ -862,14 +895,24 @@ Bảng quản trị — Duyệt bài
 Đăng bài mới
 </h3>
 <form id="forum-post-form" novalidate="">
+<div aria-hidden="true" class="forum-hp-wrap">
+<label for="f-hp">Website</label>
+<input autocomplete="off" id="f-hp" name="f-hp" tabindex="-1" type="text" value=""/>
+</div>
 <div class="forum-field">
+<div class="forum-label-row">
 <label for="f-title">Tiêu đề <span aria-hidden="true" class="req">*</span></label>
+<span class="char-counter" id="f-title-count">0/200</span>
+</div>
 <input autocomplete="off" id="f-title" maxlength="200" name="f-title" placeholder="Ví dụ: Laptop Dell không lên nguồn sau khi đổ nước" required="" type="text"/>
 </div>
 <div class="forum-field">
+<div class="forum-label-row">
 <label for="f-content">Nội dung <span aria-hidden="true" class="req">*</span></label>
+<span class="char-counter" id="f-content-count">0/3000</span>
+</div>
 <textarea id="f-content" maxlength="3000" name="f-content" placeholder="Mô tả chi tiết triệu chứng, những gì đã thử, model máy... (tối thiểu 20 ký tự)" required=""></textarea>
-<span class="field-hint">Nội dung kiểm tra tự động trước khi gửi.</span>
+<span class="field-hint">Tự động lọc spam, từ ngữ xúc phạm và chờ Admin duyệt trước khi hiển thị.</span>
 </div>
 <div class="forum-field-row">
 <div class="forum-field">
@@ -900,14 +943,23 @@ Bảng quản trị — Duyệt bài
 <input autocomplete="nickname" id="f-author" maxlength="60" name="f-author" placeholder="Ẩn danh" type="text"/>
 <span class="field-hint">Để trống sẽ hiển thị là "Ẩn danh".</span>
 </div>
+<div aria-live="polite" class="filter-progress" hidden="" id="filter-progress">
+<div class="filter-step" id="fstep-1">📏 Kiểm tra độ dài &amp; định dạng</div>
+<div class="filter-step" id="fstep-2">🚫 Lọc ngôn từ xúc phạm &amp; nhạy cảm</div>
+<div class="filter-step" id="fstep-3">🛡 Phát hiện spam, link &amp; quảng cáo</div>
+<div class="filter-step" id="fstep-4">🔄 Kiểm tra trùng lặp nội dung</div>
+<div class="filter-step" id="fstep-5">⏱ Giới hạn tần suất đăng bài</div>
+<div class="filter-step" id="fstep-6">🛡 Chuyển vào hàng chờ Admin duyệt</div>
+</div>
 <div aria-live="polite" class="forum-ai-status" id="forum-ai-status">
 <div aria-hidden="true" class="ai-spinner"></div>
-<span>Đang kiểm tra nội dung…</span>
+<span id="forum-ai-status-text">Đang kiểm tra nội dung…</span>
 </div>
 <button class="forum-submit-btn" id="forum-submit-btn" type="submit">
 <svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="15"><line x1="22" x2="11" y1="2" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-Gửi bài
+Gửi bài kiểm duyệt
 </button>
+<p class="forum-moderation-note">Mọi bài đăng đều qua kiểm tra tự động và cần <strong>Admin duyệt cuối cùng</strong>.</p>
 <div aria-live="polite" class="forum-msg" id="forum-form-msg" role="alert"></div>
 </form>
 </div>
@@ -954,6 +1006,40 @@ Gửi bài
 <div class="footer-bottom">Cẩm Nang Sửa Chữa — nội dung mang tính hướng dẫn; kiểm chứng trên model cụ thể trước khi can thiệp phần cứng.</div>
 </div>
 </footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div aria-hidden="true" class="admin-modal-backdrop" hidden="" id="adminModalBackdrop"></div>
+<div aria-hidden="true" aria-labelledby="adminModalTitle" aria-modal="true" class="admin-modal" hidden="" id="adminModal" role="dialog">
+<div class="admin-modal-header">
+<h2 id="adminModalTitle">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+Đăng nhập Quản trị (Admin)
+</h2>
+<button aria-label="Đóng hộp thoại đăng nhập" class="admin-modal-close" id="adminModalClose" type="button">✕</button>
+</div>
+<div class="admin-modal-body">
+<form id="adminLoginForm" novalidate="">
+<div class="admin-login-field">
+<label for="adminUsername">Tên đăng nhập</label>
+<input autocomplete="username" id="adminUsername" name="adminUsername" placeholder="Nhập tên đăng nhập admin" required="" type="text"/>
+</div>
+<div class="admin-login-field">
+<label for="adminPassword">Mật khẩu</label>
+<div class="admin-pwd-wrap">
+<input autocomplete="current-password" id="adminPassword" name="adminPassword" placeholder="Nhập mật khẩu" required="" type="password"/>
+<button aria-label="Hiện hoặc ẩn mật khẩu" class="admin-pwd-toggle" id="adminPwdToggle" title="Hiện/ẩn mật khẩu" type="button">👁</button>
+</div>
+</div>
+<div aria-live="polite" class="admin-login-error" hidden="" id="adminLoginError" role="alert"></div>
+<button class="admin-login-btn" id="adminLoginBtn" type="submit">
+<span class="admin-login-spinner" hidden=""></span>
+<span class="admin-login-btn-text">Đăng nhập</span>
+</button>
+<p class="admin-login-hint">Khu vực dành riêng cho Admin duyệt bài, kiểm soát bình luận và cấu hình lọc spam.</p>
+</form>
+</div>
+</div>
+
 <button aria-label="Lên đầu trang" class="back-top" id="backTop" title="Lên đầu trang" type="button">↑</button>
 <script src="script.js"></script>
 <script src="forum.js"></script>

@@ -83,15 +83,13 @@ Hoặc tạo thủ công tại: `github.com/JKhoa/Cam_Nang_Sua_Chua_LaptopPC/lab
 
 ---
 
-## 🔐 Admin Panel
+## 🔐 Đăng nhập & Quản trị Admin
 
-Truy cập trang web và thêm `#admin-forum` vào URL:
+Nhấn nút **Admin** trên thanh điều hướng (hoặc truy cập `#admin-forum`) để mở hộp thoại đăng nhập:
 
-```
-https://jkhoa.github.io/Cam_Nang_Sua_Chua_LaptopPC/#admin-forum
-```
-
-Nhập mã admin để duyệt bài. *(Mã mặc định: đổi trong `forum.js` → `ADMIN_KEY`)*
+- Tài khoản mặc định: `admin` / `CamNang@2024!` *(băm SHA-256 trong `forum.js` — có thể đổi trực tiếp trong tab **Chống Spam & Lọc từ** sau khi đăng nhập)*.
+- **Kiểm duyệt 6 lớp tự động**: kiểm tra độ dài + honeypot chống bot, lọc ngôn từ xúc phạm/tục tĩu, phát hiện spam/link/cờ bạc/CAPSLOCK, kiểm tra trùng lặp, giới hạn tần suất, và **Admin luôn là người duyệt cuối cùng** trước khi bài viết hoặc bình luận hiển thị công khai.
+- **Công cụ Admin**: duyệt / từ chối / thu hồi / xóa bài viết và bình luận, thêm/xóa từ cấm tùy chỉnh, cấu hình giới hạn link & cooldown, sandbox kiểm tra văn bản và nhật ký spam bị chặn.
 
 ---
 
