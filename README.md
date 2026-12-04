@@ -90,8 +90,9 @@ Nhấn nút **Admin** trên thanh điều hướng (hoặc truy cập `#admin-fo
 - Tài khoản mặc định: `admin` / `CamNang@2024!` *(băm SHA-256 trong `forum.js` — có thể đổi trực tiếp trong tab **Chống Spam & Lọc từ** sau khi đăng nhập)*.
 - **Kiểm duyệt 6 lớp tự động**: kiểm tra độ dài + honeypot chống bot, lọc ngôn từ xúc phạm/tục tĩu, phát hiện spam/link/cờ bạc/CAPSLOCK, kiểm tra trùng lặp, giới hạn tần suất, và **Admin luôn là người duyệt cuối cùng** trước khi bài viết hoặc bình luận hiển thị công khai.
 - **Công cụ Admin**:
-  - Diễn đàn: duyệt / từ chối / thu hồi / xóa bài viết và bình luận, thêm/xóa từ cấm tùy chỉnh, cấu hình giới hạn link & cooldown, sandbox kiểm tra văn bản và nhật ký spam bị chặn.
-  - Bài viết Cẩm Nang (`#posts`): tạo mới, chỉnh sửa, xóa và xuất HTML `<article>` cho bài viết kỹ thuật, đồng bộ trực tiếp với bộ lọc Hãng/Vấn đề/Mức xử lý và thanh tìm kiếm.
+  - **Viết Blog Admin (`#blog` & tab `✍ Viết Blog`)**: soạn thảo bài Blog Markdown nhẹ có Live Preview, lưu bản nháp hoặc xuất bản công khai, đọc bài đầy đủ trong modal, và tùy chọn đồng bộ thẻ tóm tắt lên mục Bài viết (`#posts`).
+  - **Diễn đàn (`#dien-dan`)**: duyệt / từ chối / thu hồi / xóa bài viết và bình luận, thêm/xóa từ cấm tùy chỉnh, cấu hình giới hạn link & cooldown, sandbox kiểm tra văn bản và nhật ký spam bị chặn.
+  - **Bài viết Cẩm Nang (`#posts`)**: tạo mới, chỉnh sửa, xóa và xuất HTML `<article>` cho bài viết kỹ thuật, đồng bộ trực tiếp với bộ lọc Hãng/Vấn đề/Mức xử lý và thanh tìm kiếm.
 
 ---
 

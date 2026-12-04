@@ -985,6 +985,7 @@
     const pendingCmts = flatCmts.filter(x => x.comment.status === 'pending');
     const blockedLogs = getBlockedLogs();
     const kbCount = window.CamNangKB?.getCount?.() || 0;
+    const blogCount = window.CamNangBlog?.getCount?.() || 0;
 
     const setBadge = (id, count) => {
       const el = $(id);
@@ -995,6 +996,7 @@
     setBadge('admin-rejected-count', rejected.length);
     setBadge('admin-comments-count', pendingCmts.length);
     setBadge('admin-blocked-count',  blockedLogs.length);
+    setBadge('admin-blog-count',     blogCount);
     setBadge('admin-kb-count',       kbCount);
 
     const statsBar = $('admin-stats-bar');
@@ -1005,7 +1007,8 @@
         <div class="admin-stat-chip ok"><span>Đã duyệt:</span><strong>${approved.length}</strong></div>
         <div class="admin-stat-chip"><span>BL chờ duyệt:</span><strong>${pendingCmts.length}</strong></div>
         <div class="admin-stat-chip danger"><span>Đã chặn spam/xúc phạm:</span><strong>${blockedLogs.length}</strong></div>
-        <div class="admin-stat-chip"><span>Cẩm nang Admin tạo:</span><strong>${kbCount}</strong></div>
+        <div class="admin-stat-chip"><span>Blog Admin:</span><strong>${blogCount}</strong></div>
+        <div class="admin-stat-chip"><span>Cẩm nang thêm:</span><strong>${kbCount}</strong></div>
       `;
     }
 
@@ -1014,6 +1017,7 @@
     renderAdminList('admin-rejected-list', rejected, 'rejected');
     renderAdminCommentsTab(flatCmts);
     renderAdminModerationTools(blockedLogs);
+    window.CamNangBlog?.renderAdminTab?.();
     window.CamNangKB?.renderAdminTab?.();
   }
 
@@ -2035,6 +2039,11 @@
     checkAdminHash();
     window.addEventListener('camnang:kb-change', () => {
       if (isAdmin()) renderAdminPanel();
+    });
+    window.addEventListener('camnang:blog-change', () => {
+      if (!isAdmin()) return;
+      const bEl = $('admin-blog-count');
+      if (bEl && window.CamNangBlog?.getCount) bEl.textContent = String(window.CamNangBlog.getCount());
     });
 
     if (navigator.onLine) {

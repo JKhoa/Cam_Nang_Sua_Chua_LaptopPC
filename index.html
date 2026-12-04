@@ -6,8 +6,8 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Cẩm nang chẩn đoán và sửa chữa laptop, PC theo hãng và triệu chứng." name="description"/>
 <title>Cẩm Nang Sửa Chữa Laptop &amp; PC</title>
-<link href="styles.css" rel="stylesheet"/>
-<link href="forum.css" rel="stylesheet"/>
+<link href="styles.css?v=20261204b" rel="stylesheet"/>
+<link href="forum.css?v=20261204b" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -23,6 +23,7 @@
 </a>
 <nav aria-label="Điều hướng chính" class="main-nav">
 <a href="#posts">Bài viết</a>
+<a href="#blog">Blog</a>
 <a href="#quy-trinh">Quy trình</a>
 <a href="#cong-cu">Công cụ</a>
 <a href="#dien-dan">Diễn đàn</a>
@@ -43,6 +44,7 @@
 <button aria-label="Đóng menu" class="drawer-close" id="drawerClose" type="button">✕</button>
 <nav aria-label="Menu mobile">
 <a href="#posts">Bài viết</a>
+<a href="#blog">Blog</a>
 <a href="#quy-trinh">Quy trình</a>
 <a href="#cong-cu">Công cụ</a>
 <a href="#dien-dan">Diễn đàn</a>
@@ -569,6 +571,40 @@
 </div>
 </div>
 </section>
+<!-- BLOG ADMIN -->
+<section aria-labelledby="blog-section-title" class="blog-section simple-section alt-bg" id="blog">
+<div class="container">
+<div class="section-title">
+<h2 id="blog-section-title">
+<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:8px;color:var(--accent)" viewbox="0 0 24 24" width="20"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>Blog Kỹ Thuật &amp; Chia Sẻ (Admin)
+</h2>
+<p>Bài viết phân tích chuyên sâu, nhật ký sửa chữa thực tế và cảnh báo phần cứng do Admin biên soạn.</p>
+</div>
+<div class="kb-admin-toolbar blog-admin-toolbar" hidden="" id="blog-admin-toolbar">
+<div class="kb-admin-toolbar-info">
+<span class="kb-admin-pill">✍ Tác giả Admin</span>
+<span>Viết, chỉnh sửa, lưu nháp hoặc xuất bản bài Blog trực tiếp tại trang quản trị.</span>
+</div>
+<div class="kb-admin-toolbar-actions">
+<button class="kb-create-btn" id="blogOpenComposerBtn" type="button">✍ Viết bài Blog mới</button>
+</div>
+</div>
+<div class="blog-controls-bar">
+<div aria-label="Lọc chuyên mục Blog" class="blog-cat-pills" id="blogCatPills" role="toolbar">
+<button aria-pressed="true" class="forum-brand-btn active" data-bcat="all" type="button">Tất cả</button>
+<button aria-pressed="false" class="forum-brand-btn" data-bcat="huong-dan" type="button">Hướng dẫn chuyên sâu</button>
+<button aria-pressed="false" class="forum-brand-btn" data-bcat="kinh-nghiem" type="button">Kinh nghiệm sửa chữa</button>
+<button aria-pressed="false" class="forum-brand-btn" data-bcat="canh-bao" type="button">Cảnh báo phần cứng</button>
+<button aria-pressed="false" class="forum-brand-btn" data-bcat="meo-hay" type="button">Mẹo tối ưu</button>
+</div>
+<div class="blog-search-wrap">
+<input aria-label="Tìm kiếm bài Blog" autocomplete="off" class="forum-search-input" id="blogSearchInput" placeholder="Tìm bài Blog..." type="search"/>
+</div>
+</div>
+<div aria-live="polite" class="blog-count-line" id="blogCountLine"></div>
+<div class="blog-grid" id="blogGrid"></div>
+</div>
+</section>
 <!-- QUY TRÌNH -->
 <section aria-labelledby="quy-trinh-title" class="simple-section" id="quy-trinh">
 <div class="container">
@@ -854,6 +890,9 @@ Bảng Điều Khiển Admin
 <button aria-selected="false" class="admin-tab-btn" data-atab="moderation" role="tab" type="button">
 🛡 Chống Spam &amp; Lọc từ <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-blocked-count"></span>
 </button>
+<button aria-selected="false" class="admin-tab-btn" data-atab="blog" role="tab" type="button">
+✍ Viết Blog <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-blog-count"></span>
+</button>
 <button aria-selected="false" class="admin-tab-btn" data-atab="kb" role="tab" type="button">
 📚 Bài viết cẩm nang <span class="admin-tab-badge admin-tab-badge-neutral" id="admin-kb-count"></span>
 </button>
@@ -872,6 +911,9 @@ Bảng Điều Khiển Admin
 </div>
 <div class="admin-tab-content" hidden="" id="admin-tab-moderation" role="tabpanel">
 <div class="admin-moderation-tools" id="admin-moderation-tools"></div>
+</div>
+<div class="admin-tab-content" hidden="" id="admin-tab-blog" role="tabpanel">
+<div class="admin-blog-studio" id="admin-blog-studio"></div>
 </div>
 <div class="admin-tab-content" hidden="" id="admin-tab-kb" role="tabpanel">
 <div class="admin-kb-tools" id="admin-kb-tools"></div>
@@ -1013,6 +1055,7 @@ Gửi bài kiểm duyệt
 </div>
 <nav aria-label="Liên kết chân trang" class="footer-right">
 <a href="#posts">Bài viết</a>
+<a href="#blog">Blog</a>
 <a href="#quy-trinh">Quy trình</a>
 <a href="#cong-cu">Công cụ</a>
 <a href="#dien-dan">Diễn đàn</a>
@@ -1144,8 +1187,30 @@ Gửi bài kiểm duyệt
 </div>
 </div>
 
+<!-- BLOG READER MODAL -->
+<div aria-hidden="true" class="admin-modal-backdrop" hidden="" id="blogReaderBackdrop"></div>
+<div aria-hidden="true" aria-labelledby="blogReaderTitle" aria-modal="true" class="admin-modal blog-reader-modal" hidden="" id="blogReaderModal" role="dialog">
+<div class="admin-modal-header">
+<div class="blog-reader-head-meta">
+<span class="blog-cat-badge" id="blogReaderCat"></span>
+<span class="blog-reader-meta-text" id="blogReaderMeta"></span>
+</div>
+<button aria-label="Đóng bài Blog" class="admin-modal-close" id="blogReaderClose" type="button">✕</button>
+</div>
+<div class="admin-modal-body blog-reader-body">
+<h2 class="blog-reader-title" id="blogReaderTitle"></h2>
+<div class="blog-reader-cover" hidden="" id="blogReaderCoverWrap">
+<img alt="" id="blogReaderCoverImg" src=""/>
+</div>
+<p class="blog-reader-excerpt" id="blogReaderExcerpt"></p>
+<div class="blog-reader-content" id="blogReaderContent"></div>
+<div class="blog-reader-tags" id="blogReaderTags"></div>
+</div>
+</div>
+
 <button aria-label="Lên đầu trang" class="back-top" id="backTop" title="Lên đầu trang" type="button">↑</button>
-<script src="script.js"></script>
-<script src="forum.js"></script>
+<script src="script.js?v=20261204b"></script>
+<script src="blog.js?v=20261204b"></script>
+<script src="forum.js?v=20261204b"></script>
 </body>
 </html>

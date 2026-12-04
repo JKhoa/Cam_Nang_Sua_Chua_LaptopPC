@@ -779,6 +779,38 @@ document.addEventListener('DOMContentLoaded', () => {
     getCount: () => loadKbPosts().length,
     renderAdminTab: renderKbAdminPanelTab,
     openCreateModal: () => openKbModal(null),
+    upsertFromBlog: (data) => {
+      if (!isAdminSession() || !data?.title) return;
+      const kbId = `kb-from-${data.blogId || Date.now()}`;
+      const list = loadKbPosts();
+      const lines = String(data.content || '')
+        .split('\n')
+        .map((s) => s.replace(/^[#>\-*\d.\s]+/, '').trim())
+        .filter(Boolean)
+        .slice(0, 6);
+      const nextPost = {
+        id: kbId,
+        title: data.title,
+        problem: data.problem || 'phanmem',
+        level: data.level || 'tu-sua',
+        brands: ['all', 'dell', 'hp', 'asus', 'lenovo', 'acer', 'msi', 'pc'],
+        excerpt: data.excerpt || '',
+        tags: Array.isArray(data.tags) && data.tags.length ? data.tags : ['Blog Admin'],
+        keywords: `${data.title} ${(data.tags || []).join(' ')}`,
+        signs: [],
+        steps: lines.length ? lines : [data.excerpt || data.title],
+        note: 'Xem bài phân tích đầy đủ tại mục Blog Kỹ Thuật.',
+        noteDanger: false,
+        updatedAt: Date.now(),
+      };
+      const idx = list.findIndex((p) => p.id === kbId);
+      if (idx >= 0) list[idx] = nextPost;
+      else list.unshift(nextPost);
+      saveKbPosts(list);
+      renderCustomKbCards();
+      renderKbAdminPanelTab();
+      window.dispatchEvent(new CustomEvent('camnang:kb-change'));
+    },
   };
 
   renderCustomKbCards();
